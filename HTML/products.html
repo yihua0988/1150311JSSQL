@@ -4,189 +4,198 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>📦 庫存管理 - 活力電商後台</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="style.css?v=1.2" rel="stylesheet">
+    
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css?v=3.5" rel="stylesheet">
+    
     <style>
+        /* =========================================
+           ✨ 庫存管理專屬排版 (修正衝突與 3D 質感化)
+           ========================================= */
+        /* 🌟 1. 側邊欄文字顏色與點擊 (Active) 橘黃色高光特效 */
+        .sidebar a.nav-item { 
+            color: rgba(255, 255, 255, 0.85) !important; 
+            text-decoration: none !important; 
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent; 
+        }
+        .sidebar a.nav-item:hover { color: #ffffff !important; }
+
+        .sidebar a.nav-item:active, 
+        .sidebar a.nav-item.active { 
+            color: #FFD700 !important; 
+            background: linear-gradient(90deg, rgba(255, 106, 0, 0.15) 0%, rgba(255, 255, 255, 0) 100%) !important; 
+            border-left: 4px solid #FF6A00 !important; 
+        }
+
+        .sidebar a.nav-item:active i,
+        .sidebar a.nav-item.active i {
+            color: #FF6A00 !important; 
+            transform: scale(1.1); 
+        }
+
+        /* 🌟 2. 按鈕全域去除藍色邊框與光圈 */
+        .btn:focus, .btn:active { outline: none !important; box-shadow: none !important; }
+
+        /* 🌟 3. 表格卡片質感 */
         .product-table-card {
-            border-radius: 30px !important;
-            background: #ffffff;
-        }
-        
-        /* 🌟 表格標頭與內容：強制不換行，讓它自然左右滑動 */
-        .table thead th, .table tbody td {
-            white-space: nowrap !important;
-            vertical-align: middle;
+            background: #ffffff !important;
+            border-radius: 25px !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03) !important;
         }
 
-        .table thead th {
-            background-color: #f8f9fa;
-            font-weight: 700;
-            color: #666;
-            padding: 1.2rem 1rem;
-        }
-
+        /* 🌟 4. 圖片縮圖與預覽框 3D 化 */
         .img-thumbnail-custom {
-            width: 60px;
-            height: 60px;
-            object-fit: cover;
-            border-radius: 12px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 65px; height: 65px; object-fit: contain; 
+            border-radius: 12px; background: rgba(0,0,0,0.02);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+            padding: 5px; border: 1px solid var(--glass-border);
         }
         
         .preview-box {
-            width: 120px;
-            height: 120px;
-            object-fit: cover;
-            border-radius: 15px;
-            border: 2px dashed #ddd;
+            width: 140px; height: 140px; object-fit: cover;
+            border-radius: 20px;
+            border: 2px dashed rgba(59, 130, 246, 0.4);
+            background: #F8FAFC;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
         }
+        .preview-box:hover { border-color: var(--c-ocean-blue); transform: scale(1.02); }
 
-        /* 🌟 隱藏數字輸入框原生醜醜的上下小箭頭 */
-        input[type=number]::-webkit-outer-spin-button,
-        input[type=number]::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        input[type=number] {
-            -moz-appearance: textfield;
-        }
+        /* 🌟 5. 隱藏原生數字小箭頭並優化輸入框 */
+        input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
+        
+        .form-control { border-radius: 12px !important; border: 1px solid var(--glass-border); transition: 0.3s; }
+        .form-control:focus { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15) !important; border-color: var(--c-mint-green) !important; }
 
-        /* 🌟 永遠跟隨螢幕中央的懸浮追蹤層 */
-        .sticky-arrow-wrapper {
-            position: sticky;
-            top: 50vh;
-            z-index: 100;
-            width: 100%;
-            height: 0;
-            pointer-events: none; 
+        /* 🌟 6. 大表格專屬全域懸浮箭頭 (手機版專用) */
+        .scroll-arrow-global {
+            display: none; position: fixed !important; top: 50vh !important; transform: translateY(-50%);
+            z-index: 9999 !important; width: 45px; height: 45px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95); border: 2px solid var(--c-orange-glow);
+            color: var(--c-orange-glow); font-size: 1.2rem; align-items: center; justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 106, 0, 0.3); cursor: pointer; transition: opacity 0.3s ease;
         }
+        #arrow-left { left: 5px; opacity: 0; }
+        #arrow-right { right: 5px; opacity: 0; }
 
-        /* 🌟 半透明毛玻璃箭頭樣式 */
-        .scroll-arrow {
-            display: none; 
-            position: absolute;
-            transform: translateY(-50%);
-            width: 42px;
-            height: 42px;
-            background: rgba(255, 255, 255, 0.85); 
-            backdrop-filter: blur(5px); 
-            -webkit-backdrop-filter: blur(5px);
-            border: 1px solid rgba(233, 85, 19, 0.2);
-            border-radius: 50%;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            color: var(--theme-orange-deep);
-            font-weight: 900;
-            font-size: 1.3rem;
-            text-align: center;
-            line-height: 38px;
-            cursor: pointer;
-            transition: opacity 0.3s ease;
-            user-select: none;
-            pointer-events: auto; 
+        /* 🌟 7. 資料分頁按鈕美化 (Pagination) */
+        .pagination-container { margin-top: 20px; border-top: 1px solid var(--glass-border); padding-top: 15px; }
+        .pagination .page-item .page-link {
+            color: var(--text-muted); border: none; border-radius: 50% !important; margin: 0 4px;
+            width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+            font-weight: bold; transition: 0.3s; background: transparent;
         }
+        .pagination .page-item.active .page-link {
+            background: linear-gradient(135deg, var(--c-ocean-blue), #2563EB);
+            color: white; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+        }
+        .pagination .page-item .page-link:hover:not(.active) { background: #F8FAFC; color: var(--c-ocean-blue); }
+        .pagination .page-item.disabled .page-link { color: #cbd5e1; cursor: not-allowed; background: transparent; }
 
-        .table-responsive::-webkit-scrollbar {
-            height: 6px;
-        }
-        .table-responsive::-webkit-scrollbar-thumb {
-            background-color: #e0e0e0;
-            border-radius: 10px;
-        }
-
-        /* 📱 響應式排版 (平板尺寸調整) */
+        /* 🌟 8. 手機版排版響應式 */
         @media (max-width: 992px) {
-            .product-table-card {
-                padding: 1.5rem !important;
-                border-radius: 20px !important;
-            }
+            .product-table-card { padding: 1.5rem !important; border-radius: 20px !important; }
         }
 
-        /* 📱 響應式排版 (手機尺寸壓縮) */
         @media (max-width: 768px) {
-            .page-title {
-                font-size: 1.5rem !important; 
-            }
-            .product-table-card {
-                padding: 1rem !important; 
-                border-radius: 15px !important;
-            }
-            .table thead th, .table tbody td {
-                padding: 0.8rem 0.5rem !important;
-                font-size: 0.95rem;
-            }
-            .action-buttons {
-                width: 100%;
-                display: flex;
-                gap: 10px !important;
-            }
-            .action-buttons button {
-                flex: 1; 
-                padding: 8px !important;
-                font-size: 0.9rem !important;
-            }
-
-            /* 手機版顯示懸浮箭頭 */
-            .scroll-arrow {
-                display: block;
-            }
-            .scroll-arrow-left { left: -5px; }
-            .scroll-arrow-right { right: -5px; }
+            .page-title { font-size: 1.5rem !important; }
+            .product-table-card { padding: 1rem !important; border-radius: 15px !important; }
+            .action-buttons { width: 100%; display: flex; gap: 10px !important; }
+            .action-buttons button { flex: 1; padding: 8px !important; font-size: 0.9rem !important; }
+            
+            .scroll-arrow-global { display: flex !important; } /* 顯示全域大箭頭 */
+            
+            .table-responsive { padding-bottom: 10px !important; }
+            .table-responsive::-webkit-scrollbar { height: 6px !important; display: block !important; }
+            .table-responsive::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #FF6A00, #FF0055) !important; border-radius: 10px !important; }
         }
     </style>
-<script src="protect.js"></script>
+
+    <script src="jquery-4.0.0.min.js"></script>
+    <script src="protect.js"></script>
 </head>
+
 <body class="backend">
+
     <div class="app-container">
         <nav class="sidebar">
-            <h2 class="mb-4">🛍️ 系統後台</h2>
+            <h2 class="mb-4 fw-bold text-white">
+                <i class="fa-solid fa-gauge-high me-2" style="color: var(--c-orange-glow);"></i>系統後台
+            </h2>
             <div class="mb-4 px-2 py-3 border-bottom border-white border-opacity-25">
-                <small class="text-white-50 d-block mb-1">管理權限已驗證</small>
+                <small class="text-white-50 d-block mb-1"><i class="fa-solid fa-shield-check me-1"></i>管理權限已驗證</small>
                 <span id="admin-display-name" class="text-white fw-bold fs-4">管理員</span>
             </div>
             
-            <a href="admin.html" class="nav-item">📊 營運儀表板</a>
-            <a href="orders.html" class="nav-item">📋 訂單管理</a>
-            <a href="customers.html" class="nav-item">👥 客戶管理</a>
-            <a href="products.html" class="nav-item active">📦 庫存管理</a>
+            <a href="admin.html" class="nav-item"><i class="fa-solid fa-chart-pie me-2"></i> 營運儀表板</a>
+            <a href="orders.html" class="nav-item"><i class="fa-solid fa-clipboard-list me-2"></i> 訂單管理</a> 
+            <a href="customers.html" class="nav-item"><i class="fa-solid fa-users me-2"></i> 客戶管理</a>
+            <a href="products.html" class="nav-item active"><i class="fa-solid fa-boxes-stacked me-2"></i> 庫存管理</a>
             
             <div style="flex-grow: 1;"></div> 
+
             <hr class="text-white-50">
-            <a href="#" onclick="handleLogout()" class="nav-item text-danger bg-white bg-opacity-10">🚪 登出系統</a>
-            <a href="../index.html" class="nav-item text-muted small mt-2">⬅️ 返回商店前台</a>
+            <a href="#" onclick="handleLogout()" class="nav-item text-white mt-3" style="background: rgba(220, 38, 38, 0.8) !important;">
+                <i class="fa-solid fa-arrow-right-from-bracket me-2"></i> 登出系統
+            </a>
+            <a href="../index.html" class="nav-item text-white-50 small mt-2">
+                <i class="fa-solid fa-store me-2"></i> 返回商店前台
+            </a>
         </nav>
 
         <main class="main-content">
             <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
-                <h1 class="page-title mb-0" id="page-title" style="font-weight: 900;">產品庫存管理 📦</h1>
+                <h1 class="page-title mb-0 text-dark fw-bold" id="page-title">
+                    <i class="fa-solid fa-boxes-stacked me-2" style="color: var(--c-ocean-blue);"></i>產品庫存管理
+                </h1>
                 <div class="action-buttons d-flex gap-3">
-                    <button class="btn btn-success px-4 py-2 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#addModal">＋ 上架產品</button>
-                    <button class="btn btn-outline-dark fw-bold bg-white shadow-sm" onclick="toggleView()">🗑️ 產品回收桶</button>
+                    <button class="btn fw-bold shadow-sm rounded-pill text-white px-4" style="background: linear-gradient(135deg, var(--c-ocean-blue), var(--c-cyan-drop)); border: none;" data-bs-toggle="modal" data-bs-target="#addModal">
+                        <i class="fa-solid fa-cloud-arrow-up me-1"></i> 上架產品
+                    </button>
+                    <button class="btn btn-light fw-bold shadow-sm rounded-pill px-4" style="border: 1px solid var(--glass-border); color: var(--text-dark);" onclick="toggleView()">
+                        <i class="fa-solid fa-trash-can-arrow-up me-1"></i> 產品回收桶
+                    </button>
                 </div>
             </div>
 
-            <div class="card border-0 shadow-sm p-4 product-table-card position-relative">
-                
-                <div class="sticky-arrow-wrapper">
-                    <div id="arrow-left" class="scroll-arrow scroll-arrow-left" onclick="scrollTable(-150)" style="opacity: 0; pointer-events: none;">❮</div>
-                    <div id="arrow-right" class="scroll-arrow scroll-arrow-right" onclick="scrollTable(150)">❯</div>
+            <div class="mb-4">
+                <div class="search-bar-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" class="form-control form-control-lg search-bar" placeholder="搜尋產品名稱或編號...">
                 </div>
+            </div>
 
+            <div id="arrow-left" class="scroll-arrow-global"><i class="fa-solid fa-chevron-left"></i></div>
+            <div id="arrow-right" class="scroll-arrow-global"><i class="fa-solid fa-chevron-right"></i></div>
+
+            <div class="card border-0 shadow-sm p-4 product-table-card position-relative">
                 <div class="table-responsive" id="table-container">
                     <table class="table table-hover align-middle mb-0">
                         <thead>
                             <tr>
-                                <th>圖片</th>
-                                <th>產品名稱</th>
-                                <th>產品編號</th>
-                                <th>定價 (NT$)</th> 
-                                <th>庫存量</th>
-                                <th>操作</th>
+                                <th><i class="fa-regular fa-image me-1"></i>商品圖片</th>
+                                <th><i class="fa-solid fa-tag me-1"></i>產品名稱</th>
+                                <th><i class="fa-solid fa-barcode me-1"></i>產品編號</th>
+                                <th><i class="fa-solid fa-money-bill-wave me-1"></i>定價 (NT$)</th> 
+                                <th><i class="fa-solid fa-layer-group me-1"></i>目前庫存</th>
+                                <th><i class="fa-solid fa-sliders me-1"></i>操作</th>
                             </tr>
                         </thead>
                         <tbody id="product-list">
-                            <tr><td colspan="6" class="text-center py-5 text-muted">正在同步資料庫數據...</td></tr>
+                            <tr><td colspan="6" class="text-center py-5 text-muted"><i class="fa-solid fa-spinner fa-spin me-2"></i>資料庫同步中...</td></tr>
                         </tbody>
                     </table>
+                </div>
+
+                <div class="pagination-container d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div class="text-muted small fw-bold" id="pagination-info">顯示 0 筆資料</div>
+                    <nav>
+                        <ul class="pagination mb-0" id="pagination-controls">
+                            </ul>
+                    </nav>
                 </div>
             </div>
         </main>
@@ -194,31 +203,46 @@
 
     <div class="modal fade" id="addModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content" style="border-radius: 20px; border: none;">
+            <div class="modal-content" style="border-radius: 25px; border: none; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold">📦 新增產品資料</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    <h5 class="modal-title fw-bold text-dark">
+                        <i class="fa-solid fa-pen-ruler me-2" style="color: var(--c-mint-green);"></i>上架新產品
+                    </h5>
+                    <button type="button" class="btn border-0 text-muted fs-4 p-0 m-0" data-bs-dismiss="modal" style="transition: 0.3s;" onmouseover="this.style.color='var(--c-rose-red)'" onmouseout="this.style.color=''">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
                 </div>
                 <div class="modal-body p-4">
                     <form id="addForm">
-                        <div class="mb-3 text-center">
+                        <div class="mb-4 text-center">
                             <img id="add_img_preview" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20fill%3D%22%23f8f9fa%22%20width%3D%22120%22%20height%3D%22120%22%2F%3E%3Ctext%20fill%3D%22%23aaa%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%3E%E4%B8%8A%E5%82%B3%E5%9C%96%E7%89%87%3C%2Ftext%3E%3C%2Fsvg%3E" alt="圖片預覽" class="preview-box mb-3 bg-light shadow-sm">
-                            <input type="file" id="in_image" class="form-control" accept="image/*">
+                            <input type="file" id="in_image" class="form-control fw-bold text-muted" accept="image/*">
                         </div>
-                        <div class="mb-3"><label class="form-label fw-bold">產品名稱</label><input type="text" id="in_name" class="form-control form-control-lg" required></div>
-                        <div class="mb-3"><label class="form-label fw-bold">產品編號</label><input type="text" id="in_code" class="form-control form-control-lg" required></div>
-                        <div class="mb-3"><label class="form-label fw-bold">定價 (NT$)</label><input type="number" id="in_price" class="form-control form-control-lg" step="1" required></div>
-                        
                         <div class="mb-3">
-                            <label class="form-label fw-bold">初始庫存量</label>
-                            <div class="input-group input-group-lg">
-                                <button class="btn btn-outline-secondary px-3 fw-bold" type="button" onclick="adjustStock('in_stock', -1)">-</button>
-                                <input type="number" id="in_stock" class="form-control text-center fw-bold" value="0" min="0" required>
-                                <button class="btn btn-outline-secondary px-3 fw-bold" type="button" onclick="adjustStock('in_stock', 1)">+</button>
+                            <label class="form-label fw-bold text-muted small">產品名稱</label>
+                            <input type="text" id="in_name" class="form-control form-control-lg fw-bold" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted small">產品編號 / 分類標籤</label>
+                            <input type="text" id="in_code" class="form-control form-control-lg fw-bold" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted small">終端定價 (NT$)</label>
+                            <input type="number" id="in_price" class="form-control form-control-lg fw-bold text-primary" step="1" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted small">初始庫存量</label>
+                            <div class="input-group input-group-lg shadow-sm" style="border-radius: 12px; overflow: hidden;">
+                                <button class="btn px-4 fw-bold text-white" type="button" onclick="adjustStock('in_stock', -1)" style="background: var(--text-muted);">-</button>
+                                <input type="number" id="in_stock" class="form-control border-0 text-center fw-bold fs-4" value="0" min="0" required>
+                                <button class="btn px-4 fw-bold text-white" type="button" onclick="adjustStock('in_stock', 1)" style="background: var(--c-ocean-blue);">+</button>
                             </div>
                         </div>
 
-                        <button type="submit" id="add-submit-btn" class="btn btn-success w-100 py-3 mt-4 fs-5 fw-bold shadow-sm" style="border-radius: 50px;">確認上架</button>
+                        <button type="submit" id="add-submit-btn" class="btn fw-bold w-100 py-3 fs-5 shadow-sm text-white" style="border-radius: 50px; background: linear-gradient(135deg, var(--c-ocean-blue), var(--c-cyan-drop)); border: none;">
+                            <i class="fa-solid fa-check me-2"></i>確認上架
+                        </button>
                     </form>
                 </div>
             </div>
@@ -227,10 +251,14 @@
 
     <div class="modal fade" id="editModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content" style="border-radius: 20px; border: 3px solid var(--theme-orange-deep);">
+            <div class="modal-content" style="border-radius: 25px; border: none; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold">✏️ 調整產品資料</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    <h5 class="modal-title fw-bold text-dark">
+                        <i class="fa-solid fa-pen-ruler me-2" style="color: var(--c-mint-green);"></i>調整庫存與定價
+                    </h5>
+                    <button type="button" class="btn border-0 text-muted fs-4 p-0 m-0" data-bs-dismiss="modal" style="transition: 0.3s;" onmouseover="this.style.color='var(--c-rose-red)'" onmouseout="this.style.color=''">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
                 </div>
                 <div class="modal-body p-4">
                     <form id="editForm">
@@ -238,23 +266,31 @@
                         
                         <div class="mb-4 text-center">
                             <img id="edit_img_preview" src="" alt="圖片預覽" class="preview-box mb-3 bg-light shadow-sm">
-                            <input type="file" id="edit_image" class="form-control" accept="image/*">
-                            <small class="text-muted mt-1 d-block">💡 若不更換圖片，請留空即可</small>
+                            <input type="file" id="edit_image" class="form-control fw-bold text-muted" accept="image/*">
+                            <small class="text-muted mt-2 d-block fw-bold"><i class="fa-solid fa-lightbulb text-warning me-1"></i>若不更換圖片，請留空即可</small>
                         </div>
 
-                        <div class="mb-3"><label class="form-label fw-bold">產品名稱</label><input type="text" id="edit_name" class="form-control form-control-lg bg-light" readonly></div>
-                        <div class="mb-3"><label class="form-label fw-bold text-primary">調整定價 (NT$)</label><input type="number" id="edit_price" class="form-control form-control-lg border-primary" step="1" required></div>
-                        
                         <div class="mb-3">
-                            <label class="form-label fw-bold text-success">調整庫存量</label>
-                            <div class="input-group input-group-lg">
-                                <button class="btn btn-outline-success px-3 fw-bold" type="button" onclick="adjustStock('edit_stock', -1)">-</button>
-                                <input type="number" id="edit_stock" class="form-control border-success text-center fw-bold" min="0" required>
-                                <button class="btn btn-outline-success px-3 fw-bold" type="button" onclick="adjustStock('edit_stock', 1)">+</button>
+                            <label class="form-label fw-bold text-muted small">產品名稱 (唯讀)</label>
+                            <input type="text" id="edit_name" class="form-control form-control-lg bg-light fw-bold text-muted" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" style="color: var(--c-ocean-blue);">重新定價 (NT$)</label>
+                            <input type="number" id="edit_price" class="form-control form-control-lg fw-bold" style="border-color: rgba(59, 130, 246, 0.4);" step="1" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold" style="color: var(--c-mint-green);">調整庫存量</label>
+                            <div class="input-group input-group-lg shadow-sm" style="border-radius: 12px; overflow: hidden; border: 1px solid rgba(16, 185, 129, 0.4);">
+                                <button class="btn px-4 fw-bold" type="button" onclick="adjustStock('edit_stock', -1)" style="background: rgba(16, 185, 129, 0.1); color: var(--c-mint-green);">-</button>
+                                <input type="number" id="edit_stock" class="form-control border-0 text-center fw-bold fs-4 text-dark" min="0" required>
+                                <button class="btn px-4 fw-bold text-white" type="button" onclick="adjustStock('edit_stock', 1)" style="background: var(--c-mint-green);">+</button>
                             </div>
                         </div>
 
-                        <button type="submit" id="edit-submit-btn" class="btn btn-success w-100 py-3 mt-4 fs-5 fw-bold shadow-sm" style="border-radius: 50px;">✅ 儲存修改</button>
+                        <button type="submit" id="edit-submit-btn" class="btn btn-legendary fw-bold w-100 py-3 fs-5 shadow-sm" style="border-radius: 50px; border: none;">
+                            <i class="fa-solid fa-floppy-disk me-2"></i>儲存變更
+                        </button>
                     </form>
                 </div>
             </div>
@@ -264,72 +300,25 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="Sk2edwpokS.js"></script>
+    <script src="ui-helper.js"></script>
 
     <script>
         const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-        
-        // 新台幣格式化器 (去掉小數點)
-        const twdFormatter = new Intl.NumberFormat('zh-TW', { 
-            style: 'currency', 
-            currency: 'TWD',
-            maximumFractionDigits: 0 
-        });
+        const twdFormatter = new Intl.NumberFormat('zh-TW', { style: 'currency', currency: 'TWD', maximumFractionDigits: 0 });
 
         let showDeleted = false;
+        
+        // 🌟 分頁需要的變數
         let currentProducts = [];
+        let currentFiltered = []; 
+        let currentPage = 1;      
+        const rowsPerPage = 10;   
 
-        const adminData = localStorage.getItem('admin_user');
-        if (!adminData) window.location.href = 'login.html';
-        else document.getElementById('admin-display-name').innerText = JSON.parse(adminData).username;
-
-        const tableContainer = document.getElementById('table-container');
-        const arrowLeft = document.getElementById('arrow-left');
-        const arrowRight = document.getElementById('arrow-right');
-
-        function updateArrows() {
-            if (tableContainer.scrollWidth <= tableContainer.clientWidth) {
-                arrowLeft.style.opacity = '0';
-                arrowLeft.style.pointerEvents = 'none';
-                arrowRight.style.opacity = '0';
-                arrowRight.style.pointerEvents = 'none';
-                return;
-            }
-
-            if (tableContainer.scrollLeft > 0) {
-                arrowLeft.style.opacity = '1';
-                arrowLeft.style.pointerEvents = 'auto';
-            } else {
-                arrowLeft.style.opacity = '0';
-                arrowLeft.style.pointerEvents = 'none';
-            }
-
-            if (Math.ceil(tableContainer.scrollLeft + tableContainer.clientWidth) >= tableContainer.scrollWidth) {
-                arrowRight.style.opacity = '0';
-                arrowRight.style.pointerEvents = 'none';
-            } else {
-                arrowRight.style.opacity = '1';
-                arrowRight.style.pointerEvents = 'auto';
-            }
-        }
-
-        function scrollTable(amount) {
-            tableContainer.scrollBy({ left: amount, behavior: 'smooth' });
-        }
-
-        tableContainer.addEventListener('scroll', updateArrows);
-        window.addEventListener('resize', updateArrows);
-
-        // 🌟 庫存加減按鈕的處理函數
         function adjustStock(inputId, delta) {
             const input = document.getElementById(inputId);
             let currentVal = parseInt(input.value) || 0;
             let newVal = currentVal + delta;
-            
-            // 防呆：庫存不能變成負數
-            if (newVal < 0) {
-                newVal = 0;
-            }
-            
+            if (newVal < 0) newVal = 0;
             input.value = newVal;
         }
 
@@ -338,43 +327,123 @@
                 const { data, error } = await client.from('products').select('*').eq('is_deleted', showDeleted).order('id', { ascending: false });
                 if (error) throw error;
                 currentProducts = data;
-                render(data);
+                
+                applyFilters();
             } catch (err) {
-                document.getElementById('product-list').innerHTML = `<tr><td colspan="6" class="text-center text-danger py-5">讀取失敗</td></tr>`;
+                document.getElementById('product-list').innerHTML = `<tr><td colspan="6" class="text-center text-danger fw-bold py-5"><i class="fa-solid fa-triangle-exclamation me-2"></i>讀取失敗</td></tr>`;
             }
         }
 
-        function render(list) {
+        // 🌟 執行搜尋過濾
+        function applyFilters() {
+            const key = document.getElementById('searchInput').value.toLowerCase();
+            currentFiltered = currentProducts.filter(p => 
+                (p.product_name || '').toLowerCase().includes(key) || 
+                (p.product_code || '').toLowerCase().includes(key)
+            );
+            
+            currentPage = 1; 
+            renderPage();
+        }
+
+        // 🌟 根據當前頁碼切出要顯示的資料
+        function renderPage() {
+            const totalRows = currentFiltered.length;
+            const totalPages = Math.ceil(totalRows / rowsPerPage) || 1;
+            
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+
+            const startIdx = (currentPage - 1) * rowsPerPage;
+            const endIdx = startIdx + rowsPerPage;
+            const pageData = currentFiltered.slice(startIdx, endIdx);
+
+            renderTable(pageData);
+            renderPagination(totalRows, totalPages);
+        }
+
+        // 🌟 渲染表格 (💡 修正編輯器引號報錯問題)
+        function renderTable(list) {
             const tbody = document.getElementById('product-list');
+            
+            if(list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-muted fw-bold"><i class="fa-solid fa-folder-open me-2 fs-4"></i>目前沒有符合條件的商品</td></tr>`;
+                return;
+            }
+
             tbody.innerHTML = list.map(p => {
                 const imgTag = p.image_url 
                     ? `<img src="${p.image_url}" class="img-thumbnail-custom">` 
-                    : `<div class="img-thumbnail-custom d-flex align-items-center justify-content-center bg-light text-muted" style="font-size: 0.8rem;">無圖片</div>`;
+                    : `<div class="img-thumbnail-custom d-flex align-items-center justify-content-center bg-light text-muted fw-bold" style="font-size: 0.75rem;">無圖片</div>`;
+
+                const stockBadge = p.reorder_level <= 0 ? '<span class="badge ms-2" style="background: var(--c-rose-red);"><i class="fa-solid fa-bell me-1"></i>缺貨</span>' : '';
+                const stockColor = p.reorder_level <= 0 ? 'var(--c-rose-red)' : 'var(--text-dark)';
+
+                // 💡 把按鈕邏輯抽出來，改用單引號，解決編輯器語法錯誤
+                const toggleBtn = showDeleted 
+                    ? '<button class="btn btn-sm btn-light border fw-bold text-success" onclick="updateStatus(' + p.id + ', false)" title="還原上架"><i class="fa-solid fa-rotate-left"></i></button>' 
+                    : '<button class="btn btn-sm btn-light border fw-bold text-danger" onclick="updateStatus(' + p.id + ', true)" title="移至回收桶"><i class="fa-solid fa-trash"></i></button>';
 
                 return `
                 <tr>
                     <td>${imgTag}</td>
-                    <td class="fw-bold fs-6 fs-md-5">${p.product_name}</td>
-                    <td><code class="text-muted">${p.product_code || '---'}</code></td>
-                    <td class="text-primary fw-bold fs-6 fs-md-5">${twdFormatter.format(p.list_price)}</td>
-                    <td class="${p.reorder_level <= 0 ? 'text-danger fw-bold' : 'fw-bold'}">
-                        ${p.reorder_level} ${p.reorder_level <= 0 ? '<span class="badge bg-danger ms-1">缺貨</span>' : ''}
+                    <td class="fw-bold fs-6 fs-md-5 text-dark">${p.product_name}</td>
+                    <td><span class="badge bg-light text-muted border border-secondary px-2 py-1">${p.product_code || '無標籤'}</span></td>
+                    <td class="fw-bold fs-6 fs-md-5" style="color: var(--c-ocean-blue);">${twdFormatter.format(p.list_price)}</td>
+                    <td class="fw-bold fs-5" style="color: ${stockColor};">
+                        ${p.reorder_level} ${stockBadge}
                     </td>
                     <td>
-                        <div class="btn-group">
-                            <button class="btn btn-sm btn-outline-dark fw-bold" onclick="openEditModal(${p.id})">✏️ 編輯</button>
-                            ${showDeleted 
-                                ? `<button class="btn btn-sm btn-outline-primary fw-bold" onclick="updateStatus(${p.id}, false)">還原</button>` 
-                                : `<button class="btn btn-sm btn-outline-danger fw-bold" onclick="updateStatus(${p.id}, true)">下架</button>`}
+                        <div class="btn-group shadow-sm rounded-pill">
+                            <button class="btn btn-sm btn-light border fw-bold text-primary" onclick="openEditModal(${p.id})" title="編輯庫存"><i class="fa-solid fa-pen"></i></button>
+                            ${toggleBtn}
                         </div>
                     </td>
                 </tr>`;
             }).join('');
-            
-            if(list.length === 0) tbody.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-muted">目前沒有商品</td></tr>`;
-            
-            setTimeout(updateArrows, 100);
         }
+
+        // 🌟 繪製下方的分頁按鈕
+        function renderPagination(totalRows, totalPages) {
+            const info = document.getElementById('pagination-info');
+            const controls = document.getElementById('pagination-controls');
+
+            if (totalRows === 0) {
+                info.innerText = '目前沒有資料';
+                controls.innerHTML = '';
+                return;
+            }
+
+            const startDisplay = (currentPage - 1) * rowsPerPage + 1;
+            const endDisplay = Math.min(currentPage * rowsPerPage, totalRows);
+            info.innerHTML = `顯示第 <span class="text-primary">${startDisplay}</span> 到 <span class="text-primary">${endDisplay}</span> 筆，共 <span class="text-dark">${totalRows}</span> 筆`;
+
+            let html = '';
+            
+            html += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link shadow-sm" href="#" onclick="goToPage(${currentPage - 1}); return false;"><i class="fa-solid fa-angle-left"></i></a>
+                     </li>`;
+
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<li class="page-item ${currentPage === i ? 'active' : ''}">
+                            <a class="page-link shadow-sm" href="#" onclick="goToPage(${i}); return false;">${i}</a>
+                         </li>`;
+            }
+
+            html += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link shadow-sm" href="#" onclick="goToPage(${currentPage + 1}); return false;"><i class="fa-solid fa-angle-right"></i></a>
+                     </li>`;
+
+            controls.innerHTML = html;
+        }
+
+        // 🌟 點擊頁碼時觸發
+        window.goToPage = function(page) {
+            currentPage = page;
+            renderPage();
+            document.querySelector('.table-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
 
         document.getElementById('in_image').addEventListener('change', function(e) {
             const file = this.files[0];
@@ -404,7 +473,6 @@
             
             const previewImg = document.getElementById('edit_img_preview');
             previewImg.src = p.image_url ? p.image_url : 'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20fill%3D%22%23f8f9fa%22%20width%3D%22120%22%20height%3D%22120%22%2F%3E%3Ctext%20fill%3D%22%23aaa%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%3E%E7%84%A1%E5%9C%96%E7%89%87%3C%2Ftext%3E%3C%2Fsvg%3E';
-            
             document.getElementById('edit_image').value = ''; 
             
             new bootstrap.Modal(document.getElementById('editModal')).show();
@@ -412,10 +480,9 @@
 
         document.getElementById('editForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            
             const btn = document.getElementById('edit-submit-btn');
             btn.disabled = true;
-            btn.innerText = "⏳ 儲存中...";
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>儲存中...';
 
             try {
                 const id = document.getElementById('edit_id').value;
@@ -428,17 +495,9 @@
                 if (file) {
                     const fileExt = file.name.split('.').pop();
                     const fileName = `${Date.now()}.${fileExt}`;
-
-                    const { error: uploadErr } = await client.storage
-                        .from('product-images')
-                        .upload(`public/${fileName}`, file);
-
+                    const { error: uploadErr } = await client.storage.from('product-images').upload(`public/${fileName}`, file);
                     if (uploadErr) throw uploadErr;
-
-                    const { data: urlData } = client.storage
-                        .from('product-images')
-                        .getPublicUrl(`public/${fileName}`);
-                        
+                    const { data: urlData } = client.storage.from('product-images').getPublicUrl(`public/${fileName}`);
                     finalImageUrl = urlData.publicUrl;
                 }
 
@@ -456,7 +515,7 @@
                 alert('修改失敗：' + err.message);
             } finally {
                 btn.disabled = false;
-                btn.innerText = "✅ 儲存修改";
+                btn.innerHTML = '<i class="fa-solid fa-floppy-disk me-2"></i>儲存變更';
             }
         });
 
@@ -467,7 +526,12 @@
 
         function toggleView() {
             showDeleted = !showDeleted;
-            document.getElementById('page-title').innerText = showDeleted ? '產品回收桶 🗑️' : '產品庫存管理 📦';
+            const titleEl = document.getElementById('page-title');
+            if (showDeleted) {
+                titleEl.innerHTML = '<i class="fa-solid fa-trash-can-arrow-up me-2" style="color: var(--c-rose-red);"></i>產品回收桶';
+            } else {
+                titleEl.innerHTML = '<i class="fa-solid fa-boxes-stacked me-2" style="color: var(--c-ocean-blue);"></i>產品庫存管理';
+            }
             fetchProducts();
         }
 
@@ -475,7 +539,7 @@
             e.preventDefault();
             const btn = document.getElementById('add-submit-btn');
             btn.disabled = true;
-            btn.innerText = "⏳ 處理中...";
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>處理中...';
 
             try {
                 let finalImageUrl = null;
@@ -503,20 +567,31 @@
                 if (insertErr) throw insertErr;
 
                 bootstrap.Modal.getInstance(document.getElementById('addModal')).hide();
-                
                 document.getElementById('add_img_preview').src = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20fill%3D%22%23f8f9fa%22%20width%3D%22120%22%20height%3D%22120%22%2F%3E%3Ctext%20fill%3D%22%23aaa%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%3E%E4%B8%8A%E5%82%B3%E5%9C%96%E7%89%87%3C%2Ftext%3E%3C%2Fsvg%3E';
                 document.getElementById('addForm').reset();
-                
                 fetchProducts();
             } catch (err) {
                 alert('新增失敗：' + err.message);
             } finally {
                 btn.disabled = false;
-                btn.innerText = "確認上架";
+                btn.innerHTML = '<i class="fa-solid fa-check me-2"></i>確認上架';
             }
         });
 
-        function handleLogout() { localStorage.removeItem('admin_user'); window.location.href = 'login.html'; }
+        $(function() {
+                        
+            $('#searchInput').on('input', function() { applyFilters(); });
+
+            setupScrollArrows({
+                container: '#table-container',
+                leftBtn: '#arrow-left',
+                rightBtn: '#arrow-right',
+                scrollStep: 250,
+                isGlobal: true,
+                forceShowRight: true
+            });
+        });
+
         fetchProducts();
     </script>
 </body>

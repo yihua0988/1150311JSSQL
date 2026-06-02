@@ -4,54 +4,131 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>管理員登入 - 活力電商後台</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="style.css?v=1.2" rel="stylesheet">
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css?v=3.1" rel="stylesheet">
+    
     <style>
-        /* 針對登入頁面的居中佈局微調 */
+        /* =========================================
+           ✨ 登入頁面專屬毛玻璃與置中微調
+           ========================================= */
         .login-wrapper {
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
         }
+
         .login-card {
             width: 100%;
-            max-width: 450px;
-            padding: 3rem !important;
+            max-width: 420px;
+            padding: 3.5rem 2.5rem !important;
+            background: rgba(255, 255, 255, 0.7) !important;
+            backdrop-filter: blur(25px) saturate(200%);
+            -webkit-backdrop-filter: blur(25px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.8) !important;
+            border-radius: 35px !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), inset 0 2px 0 rgba(255, 255, 255, 0.6) !important;
         }
+
         .login-logo {
-            font-size: 3rem;
+            font-size: 3.5rem;
             text-align: center;
             margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--c-orange-glow), var(--c-pink-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 10px rgba(255, 106, 0, 0.3));
+        }
+
+        /* 輸入框多巴胺優化 */
+        .form-control {
+            background: rgba(255,255,255,0.8);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 14px 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: all 0.3s;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .form-control:focus {
+            background: #ffffff;
+            border-color: var(--c-orange-glow);
+            box-shadow: 0 0 0 4px rgba(255, 106, 0, 0.15), inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .input-icon-wrapper {
+            position: relative;
+        }
+
+        .input-icon-wrapper i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .input-icon-wrapper .form-control {
+            padding-left: 45px; /* 留空間給 Icon */
+        }
+
+        .input-icon-wrapper .form-control:focus + i {
+            color: var(--c-orange-glow);
         }
     </style>
-	<script src="protect.js"></script>
+
+    <script src="jquery-4.0.0.min.js"></script>
+    <script src="protect.js"></script>
 </head>
-<body class="backend">
+
+<body class="frontend">
 
     <div class="login-wrapper">
-        <div class="card login-card shadow-lg">
-            <div class="login-logo">🛍️</div>
-            <h2 class="text-center mb-4 fw-bold" style="color: var(--theme-orange-deep);">管理員登入</h2>
+        <div class="card login-card">
+            
+            <div class="login-logo">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+            
+            <h2 class="text-center mb-2 fw-bold" style="color: var(--text-dark); letter-spacing: -1px;">管理員登入</h2>
+            <p class="text-center text-muted mb-4 fw-bold small">請輸入您的專屬權限憑證</p>
             
             <form id="login-form">
                 <div class="mb-4">
-                    <label class="form-label fw-bold">帳號 (Username)</label>
-                    <input type="text" id="username" class="form-control" placeholder="請輸入帳號" required>
-                </div>
-                <div class="mb-5">
-                    <label class="form-label fw-bold">密碼 (Password)</label>
-                    <input type="password" id="password" class="form-control" placeholder="請輸入密碼" required>
+                    <label class="form-label fw-bold text-muted small ms-1">帳號 (Username)</label>
+                    <div class="input-icon-wrapper">
+                        <input type="text" id="username" class="form-control" placeholder="請輸入帳號" required autocomplete="username">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
                 </div>
                 
-                <button type="submit" class="btn btn-success w-100 py-3 mb-3">
-                    🚀 安全登入
+                <div class="mb-5">
+                    <label class="form-label fw-bold text-muted small ms-1">密碼 (Password)</label>
+                    <div class="input-icon-wrapper">
+                        <input type="password" id="password" class="form-control" placeholder="請輸入密碼" required autocomplete="current-password">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                </div>
+                
+                <button type="submit" id="submit-btn" class="btn-legendary w-100 py-3 mb-3 fs-5">
+                    <i class="fa-solid fa-rocket me-2"></i> 安全登入
                 </button>
             </form>
 
-            <div class="text-center mt-3">
-                <a href="../index.html" class="text-muted text-decoration-none">← 返回商店首頁</a>
+            <div class="text-center mt-4 pt-3" style="border-top: 1px solid rgba(0,0,0,0.05);">
+                <a href="../index.html" class="text-muted text-decoration-none fw-bold" style="transition: 0.3s;" onmouseover="this.style.color='var(--c-ocean-blue)'" onmouseout="this.style.color='var(--text-muted)'">
+                    <i class="fa-solid fa-arrow-left me-1"></i> 返回商店首頁
+                </a>
             </div>
+            
         </div>
     </div>
 
@@ -59,11 +136,10 @@
     <script src="Sk2edwpokS.js"></script>
 
     <script>
-        // 0. 初始化 Supabase
+        // 初始化 Supabase
         const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        // 1. 【自動跳轉守衛】
-        // 如果已經通過驗證，直接跳轉到 admin.html，不給他看登入頁
+        // 【自動跳轉守衛】
         window.onload = function() {
             const existingUser = localStorage.getItem('admin_user');
             if (existingUser && existingUser !== "undefined") {
@@ -71,11 +147,16 @@
             }
         };
 
-        // 2. 登入處理邏輯
+        // 登入處理邏輯
         const loginForm = document.getElementById('login-form');
+        const submitBtn = document.getElementById('submit-btn');
 
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            
+            // 按鈕轉圈圈動畫，避免重複點擊
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> 驗證中...';
             
             const userVal = document.getElementById('username').value;
             const passVal = document.getElementById('password').value;
@@ -91,6 +172,8 @@
 
                 if (error || !data) {
                     alert('❌ 帳號或密碼錯誤，請重新嘗試。');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-rocket me-2"></i> 安全登入';
                     return;
                 }
 
@@ -102,13 +185,20 @@
                     empId: data.employee_id
                 }));
 
-                // 彈出成功訊息並跳轉
-                alert(`歡迎回來，${data.username}！正在進入系統...`);
-                window.location.href = 'admin.html';
+                // 按鈕變綠色打勾
+                submitBtn.innerHTML = '<i class="fa-solid fa-check me-2"></i> 驗證成功';
+                submitBtn.style.background = 'linear-gradient(135deg, var(--c-mint-green), #34D399)';
+                submitBtn.style.boxShadow = '0 10px 25px rgba(16, 185, 129, 0.4)';
+                
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 500);
 
             } catch (err) {
                 console.error('Login Error:', err.message);
                 alert('系統連線異常，請檢查網路或 Supabase 設定。');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-rocket me-2"></i> 安全登入';
             }
         });
     </script>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>感謝購買 - 活力購物網</title>
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css?v=3.5" rel="stylesheet">
+    
+    <style>
+        /* 🌟 感謝頁面專屬 3D 成功動畫 */
+        .success-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-card {
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            padding: 3rem !important;
+            background: var(--glass-bg) !important;
+            backdrop-filter: blur(20px);
+            border-radius: 40px !important;
+            box-shadow: var(--shadow-3d-lift) !important;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--c-mint-green), var(--c-cyan-drop));
+            color: white;
+            font-size: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.3);
+            animation: iconPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes iconPop {
+            0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        .order-info-box {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border: 1px solid var(--glass-border);
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            color: var(--text-dark);
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .btn-group-custom {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 576px) {
+            .btn-group-custom { flex-direction: column; }
+            .success-card { padding: 2rem 1.5rem !important; }
+        }
+    </style>
+</head>
+
+<body class="frontend">
+
+    <nav class="top-nav d-flex justify-content-between align-items-center sticky-top">
+        <a href="../index.html" class="brand-logo text-decoration-none">
+            <i class="fa-solid fa-bag-shopping"></i> 活力購物網
+        </a>
+    </nav>
+
+    <div class="container success-container">
+        <div class="success-card">
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            
+            <h1 class="display-5 fw-bold mb-3" style="color: var(--text-dark);">感謝您的購買！</h1>
+            <p class="text-muted fs-5 fw-bold">您的訂單已經成功送出，我們會盡快為您處理。</p>
+
+            <div class="order-info-box">
+                <div class="row g-3">
+                    <div class="col-6 border-end">
+                        <div class="info-label mb-1">訂單編號</div>
+                        <div id="display-order-id" class="info-value text-primary">#---</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="info-label mb-1">完成時間</div>
+                        <div id="display-time" class="info-value">---</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group-custom">
+                <a href="products_all.html" class="btn btn-legendary px-4 py-3">
+                    <i class="fa-solid fa-cart-plus me-2"></i>繼續購物
+                </a>
+                <a href="../index.html" class="btn btn-light fw-bold shadow-sm rounded-pill px-4 py-3" style="border: 1px solid var(--glass-border);">
+                    <i class="fa-solid fa-house me-2"></i>返回首頁
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 🌟 自動抓取 URL 參數並顯示
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const orderId = params.get('orderId') || 'N/A';
+            const timeParam = params.get('time');
+            
+            // 顯示訂單編號
+            document.getElementById('display-order-id').innerText = `#${orderId}`;
+            
+            // 顯示時間 (若沒傳參數就抓現在時間)
+            const now = timeParam ? new Date(timeParam) : new Date();
+            const timeStr = now.toLocaleString('zh-TW', {
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit',
+                hour12: false
+            });
+            document.getElementById('display-time').innerText = timeStr;
+        });
+    </script>
+</body>
+</html>

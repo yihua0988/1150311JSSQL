@@ -4,258 +4,253 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>所有商品 - 活力購物網</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="style.css?v=1.2" rel="stylesheet"> 
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css?v=3.5" rel="stylesheet">
+    
     <style>
-        /* 🌟 放大版導覽列樣式 */
-        .top-nav {
-            padding: 1.5rem 3rem !important;
-            background: #ffffff;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
-        }
-        .top-nav h2 { font-size: 2.2rem !important; }
-        .nav-link-custom {
-            font-size: 1.25rem !important;
-            transition: all 0.2s;
-        }
-        .nav-link-custom:hover { transform: scale(1.1); color: var(--theme-orange-deep) !important; }
-
-        /* 🛒 購物車數字標籤 (Badge) */
-        .cart-badge {
-            background-color: var(--theme-orange-deep);
-            color: white;
-            font-size: 0.9rem;
-            font-weight: bold;
-            padding: 2px 9px;
-            border-radius: 50px;
-            margin-left: 5px;
-            display: inline-block;
-            box-shadow: 0 4px 8px rgba(233, 85, 19, 0.3);
+        /* =========================================
+           ✨ 前台商品列表專屬排版修復與美化
+           ========================================= */
+        
+        #all-products-grid {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            justify-content: center;
         }
 
-        /* 商品卡片樣式 */
         .product-item {
+            width: 100%;
+            max-width: 280px; 
+            margin: 0 auto;
+            border-radius: 25px !important;
+            border: 1px solid var(--glass-border, #e2e8f0) !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03) !important;
             transition: all 0.3s ease;
-            border: 1px solid #eee !important;
-            border-radius: 25px;
-            overflow: hidden;
-            background: #fff;
-            position: relative;
         }
         .product-item:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(233, 85, 19, 0.15) !important;
-            border-color: var(--theme-orange-deep) !important;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(255, 106, 0, 0.15) !important;
+            border-color: var(--c-orange-glow, #FF6A00) !important;
         }
-        
-        /* 🌟 選中狀態的發光效果 */
         .product-item.selected {
-            border-color: var(--theme-orange-deep) !important;
-            box-shadow: 0 0 0 3px rgba(233, 85, 19, 0.3) !important;
+            border-color: var(--c-ocean-blue, #3B82F6) !important;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15) !important;
         }
-        
-        /* 🌟 圖片區域修正 */
+
+        /* 🌟 圖片展示區 (加入 Hover 放大鏡提示) */
         .img-placeholder {
-            height: 200px;
-            background-color: #ffffff; 
+            width: 100%;
+            height: 180px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 5rem;
+            background: #F8FAFC;
             border-radius: 15px;
-            overflow: hidden;
+            margin-bottom: 15px;
+            padding: 10px;
             position: relative;
-            padding: 10px; 
+            cursor: pointer;
+            overflow: hidden;
         }
-        
         .img-placeholder img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain; 
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+            transition: transform 0.3s ease;
+        }
+        .img-placeholder:hover img {
+            transform: scale(1.08);
+        }
+        .img-overlay-icon {
             position: absolute;
-            top: 0;
-            left: 0;
+            top: 10px; right: 10px;
+            width: 32px; height: 32px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-muted);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            opacity: 0; transition: 0.3s ease;
+        }
+        .img-placeholder:hover .img-overlay-icon {
+            opacity: 1; color: var(--c-ocean-blue);
         }
 
-        /* 數量調整器 */
+        /* 🌟 數量加減按鈕模組美化 */
         .qty-input-group {
-            width: 100%;
-            max-width: 140px;
-            border: 2px solid #eee;
-            border-radius: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 5px;
-            margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            background: #f1f5f9; border-radius: 50px; padding: 5px 10px;
         }
         .btn-qty {
-            background: none;
-            border: none;
-            width: 35px;
-            height: 35px;
-            font-weight: bold;
-            font-size: 1.2rem;
-            color: #555;
+            width: 35px; height: 35px; border-radius: 50%; border: none;
+            background: #ffffff; color: #64748b; font-weight: bold; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: 0.2s;
+            display: flex; align-items: center; justify-content: center;
         }
-        .btn-qty:disabled {
-            color: #ccc;
-            cursor: not-allowed;
+        .btn-qty:hover:not(:disabled) {
+            background: var(--c-orange-glow, #FF6A00); color: white; transform: scale(1.1);
         }
+        .btn-qty:disabled { opacity: 0.5; cursor: not-allowed; }
         .qty-val {
-            width: 40px;
-            text-align: center;
-            border: none;
-            font-weight: bold;
-            font-size: 1.1rem;
-            background: transparent;
-            color: var(--theme-orange-deep);
+            width: 40px; text-align: center; border: none; background: transparent; 
+            font-weight: 900; font-size: 1.2rem; color: var(--text-dark, #1e293b); pointer-events: none;
         }
-        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; }
-        
-        /* 🌟 右下角懸浮「批次加入購物車」按鈕 */
-        .floating-cart-btn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: linear-gradient(135deg, var(--theme-orange-deep), #ff7b00);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            padding: 15px 30px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            box-shadow: 0 10px 25px rgba(233, 85, 19, 0.4);
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 1050;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            opacity: 0;
-            transform: translateY(50px);
-            pointer-events: none;
-        }
-        .floating-cart-btn.show {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-        .floating-cart-btn:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 15px 35px rgba(233, 85, 19, 0.5);
-        }
-        .floating-badge {
-            background-color: white;
-            color: var(--theme-orange-deep);
-            padding: 2px 10px;
-            border-radius: 20px;
-            font-size: 1rem;
-        }
+        input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
-        /* 📱 響應式排版 (平板與手機) */
-        @media (max-width: 768px) {
-            .img-placeholder { height: 180px; }
-            .qty-input-group { max-width: 120px; }
-            .btn-qty { width: 30px; height: 30px; font-size: 1rem; }
-            
-            /* 手機版懸浮按鈕滿版 */
-            .floating-cart-btn {
-                bottom: 20px;
-                right: 20px;
-                left: 20px;
-                justify-content: center;
-                padding: 12px 20px;
-            }
+        /* 🌟 商品詳情 Modal 美化 */
+        .detail-img-wrapper {
+            background: #F8FAFC;
+            border-radius: 25px 25px 0 0;
+            padding: 30px;
+            height: 250px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
         }
-
-        /* 🌟 終極防禦：防止手機快速連點造成畫面放大，並提升點擊反應速度 */
-        button, input, select, textarea, a, .btn-qty, .floating-cart-btn {
-            touch-action: manipulation;
+        .detail-img-wrapper img {
+            max-width: 100%; max-height: 100%; object-fit: contain;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
         }
     </style>
-<script src="protect.js"></script>
+
+    <script src="jquery-4.0.0.min.js"></script>
+    <script src="protect.js"></script>
 </head>
+
 <body class="frontend">
 
     <nav class="top-nav d-flex justify-content-between align-items-center sticky-top">
-        <a href="../index.html" class="text-decoration-none">
-            <h2 class="mb-0 fw-bold" style="color: var(--theme-orange-deep);">🛍️ 活力購物網</h2>
+        <a href="../index.html" class="brand-logo text-decoration-none">
+            <i class="fa-solid fa-bag-shopping"></i> 活力購物網
         </a>
-        <div class="d-flex gap-5 align-items-center">
-            <a href="../index.html" class="nav-link-custom text-decoration-none text-dark fw-bold">首頁</a>
-            <span class="nav-link-custom fw-bold" style="color: var(--theme-orange-deep);">所有商品</span>
-            
-            <a href="cart.html" class="nav-link-custom text-decoration-none text-dark fw-bold">
-                🛒 購物車 <span id="cart-count-badge" class="cart-badge" style="display:none;">0</span>
+        <div class="nav-links d-flex gap-4 gap-lg-5 align-items-center">
+            <a href="../index.html" class="nav-item"><i class="fa-solid fa-house me-1"></i> 首頁</a>
+            <a href="products_all.html" class="nav-item"><i class="fa-solid fa-seedling me-1"></i> 所有商品</a>
+            <a href="cart.html" class="nav-item">
+                <i class="fa-solid fa-cart-shopping me-1"></i> 購物車 
+                <span id="cart-count-badge" class="cart-badge" style="display:none;">0</span>
             </a>
-            <a href="login.html" class="nav-link-custom text-decoration-none text-muted small">後台管理</a>
+            <a href="login.html" class="nav-item text-muted" style="font-size: 1rem !important;">
+                <i class="fa-solid fa-user-shield me-1"></i> 管理入口
+            </a>
         </div>
     </nav>
 
-    <div class="container py-5">
+    <div class="container py-5 mt-4">
         <header class="mb-5 text-center">
-            <h1 class="display-4 fw-bold">全系列活力好物 🌿</h1>
-            <p class="text-muted fs-4">選好商品後，點擊右下角一次加入購物車！</p>
-            <hr class="w-25 mx-auto opacity-10">
+            <h1 class="display-4 fw-bold" style="color: var(--text-dark); letter-spacing: -1px;">
+                <i class="fa-solid fa-box-open me-3" style="color: var(--c-orange-glow);"></i>全系列活力好物
+            </h1>
+            <p class="text-muted fs-4 mt-3 fw-bold">挑選您所需的商品，點擊右下角一鍵批次加入購物車！</p>
+            <div class="mx-auto mt-4" style="width: 60px; height: 4px; background: linear-gradient(90deg, var(--c-ocean-blue), var(--c-cyan-drop)); border-radius: 10px;"></div>
         </header>
 
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" id="all-products-grid">
+        <div class="row g-4" id="all-products-grid">
             </div>
     </div>
 
-    <footer class="py-5 mt-5 border-top bg-white">
-        <div class="container text-center text-muted">
-            <p class="fs-5">© 2026 活力購物網 - 您的健康，我們在乎</p>
+    <div class="modal fade" id="productDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 25px; border: none; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+                <button type="button" class="btn border-0 text-muted fs-4 position-absolute top-0 end-0 m-3 z-3" data-bs-dismiss="modal" style="background: rgba(255,255,255,0.8); border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                
+                <div class="modal-body p-0">
+                    <div class="detail-img-wrapper">
+                        <img id="detail-img" src="" alt="商品圖片">
+                    </div>
+                    <div class="p-4 pt-4">
+                        <small id="detail-code" class="text-muted mb-2 d-block fw-bold"><i class="fa-solid fa-tag me-1"></i></small>
+                        <h4 id="detail-name" class="fw-bold text-dark mb-3"></h4>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                            <span id="detail-price" class="fs-2 fw-bold" style="color: var(--c-orange-glow);"></span>
+                            <span id="detail-stock"></span>
+                        </div>
+                        
+                        <h6 class="fw-bold text-muted mb-2"><i class="fa-solid fa-circle-info me-2"></i>商品介紹</h6>
+                        <p class="text-muted fw-bold mb-0" style="line-height: 1.8;">
+                            這是一項嚴選的優質活力商品，能為您的生活帶來滿滿能量與便利！我們堅持提供最棒的品質，請安心選購。<br>
+                            <small class="text-black-50">(詳細圖文介紹建置中...)</small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-5 text-center mt-5" style="border-top: 1px solid var(--glass-border); background: rgba(255,255,255,0.4);">
+        <div class="container text-muted">
+            <div class="mb-4">
+                <a href="https://github.com/yihua0988/1150311JSSQL" target="_blank" style="text-decoration: none; color: inherit;">
+                <i class="fa-brands fa-github fs-1 mx-3" style="cursor: pointer; transition: 0.3s;" 
+                onmouseover="this.style.transform='scale(1.2)'; this.style.color='#24292f'" 
+                onmouseout="this.style.transform='scale(1)'; this.style.color='inherit'"></i>
+                </a>
+                <i class="fa-brands fa-facebook fs-1 mx-3" style="cursor: pointer; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'; this.style.color='var(--c-ocean-blue)'" onmouseout="this.style.transform='scale(1)'; this.style.color='inherit'"></i>
+                <i class="fa-brands fa-instagram fs-1 mx-3" style="cursor: pointer; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'; this.style.color='var(--c-pink-neon)'" onmouseout="this.style.transform='scale(1)'; this.style.color='inherit'"></i>
+                <i class="fa-brands fa-line fs-1 mx-3" style="cursor: pointer; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'; this.style.color='var(--c-mint-green)'" onmouseout="this.style.transform='scale(1)'; this.style.color='inherit'"></i>
+            </div>
+            <p class="fs-5 fw-bold mb-2" style="color: var(--c-rose-red);">2026洪益華動態網頁實作測試 - 非正式網站請勿留真實個資</p>
+            <p class="fs-6 fw-bold">© 2026 活力購物網 - 您最信賴的營養夥伴</p>
         </div>
     </footer>
 
     <button id="floating-cart-btn" class="floating-cart-btn" onclick="addAllToCart()">
-        🛒 一鍵加入購物車
+        <i class="fa-solid fa-cart-arrow-down fs-4"></i> 一鍵加入購物車
         <span id="floating-qty" class="floating-badge">0 件</span>
     </button>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="Sk2edwpokS.js"></script> 
+    
     <script>
         const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-        
-        const twdFormatter = new Intl.NumberFormat('zh-TW', { 
-            style: 'currency', 
-            currency: 'TWD',
-            maximumFractionDigits: 0 
-        });
-        
+        const twdFormatter = new Intl.NumberFormat('zh-TW', { style: 'currency', currency: 'TWD', maximumFractionDigits: 0 });
         let pendingCart = {}; 
         let globalProducts = [];
 
-        function updateCartBadge() {
-            const cart = JSON.parse(localStorage.getItem('northwind_cart')) || [];
-            const totalQuantity = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
-            const badge = document.getElementById('cart-count-badge');
-            
-            if (badge) {
-                badge.innerText = totalQuantity;
-                badge.style.display = (totalQuantity === 0) ? 'none' : 'inline-block';
+        $(function() {
+            function updateCartBadge() {
+                let cart = JSON.parse(localStorage.getItem('northwind_cart')) || [];
+                let totalQty = cart.reduce((sum, item) => sum + (parseInt(item.quantity) || 0), 0);
+                let $badge = $('#cart-count-badge');
+                
+                if (totalQty > 0) {
+                    $badge.text(totalQty).fadeIn(200);
+                    $badge.css('transform', 'translateY(-6px)');
+                    setTimeout(() => $badge.css('transform', 'translateY(-2px)'), 200);
+                } else {
+                    $badge.fadeOut(200);
+                }
             }
-        }
-        
+
+            updateCartBadge();
+            $(window).on('storage focus', updateCartBadge);
+
+            $(window).on('scroll', function() {
+                if ($(this).scrollTop() > 50) {
+                    $('.top-nav').css({'padding': '0.8rem 3rem', 'background': 'rgba(255, 255, 255, 0.85)', 'box-shadow': '0 10px 30px rgba(59, 130, 246, 0.15)'});
+                } else {
+                    $('.top-nav').css({'padding': '1.2rem 3rem', 'background': 'rgba(255, 255, 255, 0.6)', 'box-shadow': '0 4px 30px rgba(0, 0, 0, 0.05)'});
+                }
+            });
+            
+            window.triggerCartUpdate = updateCartBadge;
+        });
+
         function updateFloatingBtn() {
-            const btn = document.getElementById('floating-cart-btn');
-            const qtyBadge = document.getElementById('floating-qty');
-            
             let totalPending = 0;
-            for (let id in pendingCart) {
-                totalPending += pendingCart[id].quantity;
-            }
+            for (let id in pendingCart) totalPending += pendingCart[id].quantity;
             
-            qtyBadge.innerText = `${totalPending} 件`;
-            
+            $('#floating-qty').text(`${totalPending} 件`);
             if (totalPending > 0) {
-                btn.classList.add('show');
+                $('#floating-cart-btn').addClass('show');
             } else {
-                btn.classList.remove('show');
+                $('#floating-cart-btn').removeClass('show');
             }
         }
 
@@ -276,37 +271,39 @@
                 data.forEach(p => {
                     const imageHtml = p.image_url 
                         ? `<img src="${p.image_url}" alt="${p.product_name}">` 
-                        : `💊`;
+                        : `<i class="fa-solid fa-pills text-muted" style="opacity: 0.15; font-size: 6rem;"></i>`; 
 
                     const stock = p.reorder_level || 0; 
                     const isOutOfStock = stock <= 0;
                     
                     const stockDisplay = isOutOfStock 
-                        ? `<span class="text-danger small fw-bold">缺貨中</span>` 
-                        : `<span class="text-success small fw-bold">庫存：${stock}</span>`;
+                        ? `<span class="text-danger small fw-bold"><i class="fa-solid fa-circle-exclamation me-1"></i>缺貨中</span>` 
+                        : `<span class="text-success small fw-bold" style="color: var(--c-mint-green) !important;"><i class="fa-solid fa-box-archive me-1"></i>庫存：${stock}</span>`;
                     
                     const disabledAttr = isOutOfStock ? "disabled" : "";
                     const formattedPrice = twdFormatter.format(p.list_price);
 
+                    // 🌟 修改了 .img-placeholder，加上 onclick 事件來觸發 Modal
                     grid.innerHTML += `
-                        <div class="col">
-                            <div class="card h-100 product-item shadow-sm p-3" id="card-${p.id}">
-                                <div class="img-placeholder">
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex justify-content-center mb-4">
+                            <div class="card h-100 product-item p-3" id="card-${p.id}">
+                                <div class="img-placeholder" onclick="showProductDetail(${p.id})">
                                     ${imageHtml}
+                                    <div class="img-overlay-icon"><i class="fa-solid fa-expand"></i></div>
                                 </div>
                                 
                                 <div class="card-body d-flex flex-column p-0 mt-3 text-center">
-                                    <small class="text-muted mb-1">${p.product_code || '精選系列'}</small>
-                                    <h5 class="card-title fw-bold mb-2 text-truncate" title="${p.product_name}">${p.product_name}</h5>
+                                    <small class="text-muted mb-2"><i class="fa-solid fa-tag me-1"></i>${p.product_code || '精選系列'}</small>
+                                    <h5 class="card-title fw-bold mb-3 text-truncate" title="${p.product_name}">${p.product_name}</h5>
                                     
-                                    <div class="fs-4 fw-bold mb-1" style="color: var(--theme-orange-deep);">${formattedPrice}</div>
-                                    <div class="mb-3">${stockDisplay}</div>
+                                    <div class="fs-4 fw-bold mb-2" style="color: var(--c-orange-glow);">${formattedPrice}</div>
+                                    <div class="mb-4">${stockDisplay}</div>
                                     
                                     <div class="mt-auto">
-                                        <div class="qty-input-group bg-light">
-                                            <button class="btn-qty" onclick="changeQtyUI(${p.id}, -1, ${stock})" ${disabledAttr}>-</button>
+                                        <div class="qty-input-group shadow-sm">
+                                            <button class="btn-qty" onclick="changeQtyUI(${p.id}, -1, ${stock})" ${disabledAttr}><i class="fa-solid fa-minus"></i></button>
                                             <input type="number" id="qty-${p.id}" class="qty-val" value="0" min="0" max="${stock}" readonly ${disabledAttr}>
-                                            <button class="btn-qty" onclick="changeQtyUI(${p.id}, 1, ${stock})" ${disabledAttr}>+</button>
+                                            <button class="btn-qty" onclick="changeQtyUI(${p.id}, 1, ${stock})" ${disabledAttr}><i class="fa-solid fa-plus"></i></button>
                                         </div>
                                     </div>
                                 </div>
@@ -320,13 +317,47 @@
             }
         }
 
+        // 🌟 新增：開啟商品詳情彈出視窗的功能
+        function showProductDetail(id) {
+            const p = globalProducts.find(item => item.id === id);
+            if (!p) return;
+
+            // 處理圖片
+            const imgEl = document.getElementById('detail-img');
+            if (p.image_url) {
+                imgEl.src = p.image_url;
+            } else {
+                imgEl.src = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20fill%3D%22transparent%22%20width%3D%22120%22%20height%3D%22120%22%2F%3E%3Ctext%20fill%3D%22%23aaa%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%3E%E7%84%A1%E5%9C%96%E7%89%87%3C%2Ftext%3E%3C%2Fsvg%3E';
+            }
+
+            // 填入文字資料
+            document.getElementById('detail-name').innerText = p.product_name;
+            document.getElementById('detail-code').innerHTML = `<i class="fa-solid fa-tag me-1"></i>${p.product_code || '精選系列'}`;
+            document.getElementById('detail-price').innerText = twdFormatter.format(p.list_price);
+            
+            // 處理庫存徽章狀態
+            const stock = p.reorder_level || 0;
+            const stockEl = document.getElementById('detail-stock');
+            if (stock <= 0) {
+                stockEl.className = 'badge bg-danger text-white px-3 py-2 rounded-pill fs-6';
+                stockEl.innerHTML = `<i class="fa-solid fa-circle-exclamation me-1"></i> 缺貨中`;
+            } else {
+                stockEl.className = 'badge bg-light border px-3 py-2 rounded-pill fs-6';
+                stockEl.style.color = 'var(--c-mint-green)';
+                stockEl.style.borderColor = 'var(--c-mint-green)';
+                stockEl.innerHTML = `<i class="fa-solid fa-box-archive me-1"></i> 庫存：${stock}`;
+            }
+
+            // 顯示彈出視窗
+            new bootstrap.Modal(document.getElementById('productDetailModal')).show();
+        }
+
         function changeQtyUI(id, delta, maxStock) {
             const input = document.getElementById(`qty-${id}`);
             const card = document.getElementById(`card-${id}`);
             let val = parseInt(input.value) + delta;
             
             if (val < 0) val = 0;
-            
             if (val > maxStock) {
                 val = maxStock;
                 alert(`已經達到目前庫存上限 (${maxStock} 件) 囉！`);
@@ -341,7 +372,6 @@
                 card.classList.remove('selected');
                 delete pendingCart[id];
             }
-            
             updateFloatingBtn();
         }
 
@@ -353,7 +383,6 @@
             for (let id in pendingCart) {
                 const productId = parseInt(id);
                 const quantityToAdd = pendingCart[id].quantity;
-                
                 const productInfo = globalProducts.find(p => p.id === productId);
                 if (!productInfo) continue;
 
@@ -362,19 +391,14 @@
                 const currentCartQty = foundInCart ? foundInCart.quantity : 0;
                 
                 if (currentCartQty + quantityToAdd > maxStock) {
-                    errorMessages.push(`「${productInfo.product_name}」庫存不足 (剩餘 ${maxStock} 件，您購物車內已有 ${currentCartQty} 件)`);
+                    errorMessages.push(`「${productInfo.product_name}」庫存不足 (剩餘 ${maxStock} 件，購物車內已有 ${currentCartQty} 件)`);
                     continue; 
                 }
                 
                 if (foundInCart) {
                     foundInCart.quantity += quantityToAdd;
                 } else {
-                    cart.push({ 
-                        id: productId, 
-                        name: productInfo.product_name, 
-                        price: productInfo.list_price, 
-                        quantity: quantityToAdd 
-                    });
+                    cart.push({ id: productId, name: productInfo.product_name, price: productInfo.list_price, quantity: quantityToAdd, image_url: productInfo.image_url });
                 }
                 addedCount += quantityToAdd;
                 
@@ -385,9 +409,9 @@
             }
             
             localStorage.setItem('northwind_cart', JSON.stringify(cart));
-            
             pendingCart = {};
-            updateCartBadge();
+            
+            if(window.triggerCartUpdate) window.triggerCartUpdate();
             updateFloatingBtn();
             
             if (errorMessages.length > 0) {
@@ -398,8 +422,6 @@
         }
 
         loadAllProducts();
-        updateCartBadge();
     </script>
 </body>
 </html>
- 

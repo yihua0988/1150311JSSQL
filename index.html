@@ -4,218 +4,196 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>活力購物網 - 您的健康守護者</title>
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="HTML/style.css?v=1.2" rel="stylesheet">
+    
+    <link href="css/all.min.css" rel="stylesheet">
+    
+    <link href="css/style.css?v=2.4" rel="stylesheet">
+
     <style>
-        /* 🌟 導覽列放大與強化 */
-        .top-nav {
-            padding: 1.5rem 3rem !important; 
-            background: #ffffff;
-            transition: all 0.3s ease;
-        }
-
-        .top-nav h2 {
-            font-size: 2.2rem !important; 
-            letter-spacing: -1px;
-        }
-
-        .nav-link-custom {
-            font-size: 1.25rem !important; 
-            transition: transform 0.2s ease, color 0.2s ease;
-            display: inline-block;
-        }
-
-        .nav-link-custom:hover {
-            transform: scale(1.1);
-            color: var(--theme-orange-deep) !important;
-        }
-
-        /* 🛒 購物車標籤強化 */
-        .cart-badge {
-            background-color: var(--theme-orange-deep);
-            color: white;
-            font-size: 0.9rem;
-            font-weight: bold;
-            padding: 2px 9px;
-            border-radius: 50px;
-            margin-left: 5px;
-            display: inline-block; 
-            box-shadow: 0 4px 8px rgba(233, 85, 19, 0.3);
-            line-height: 1.2;
-        }
-
-        /* 首頁專屬樣式 */
+        /* =========================================
+           ✨ 首頁專屬：高級感大圖與霸氣排版微調
+           ========================================= */
+        
+        /* 🌟 讓原本的精美圖片強勢回歸，並疊加多巴胺漸層 */
         .hero-section {
-            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
-                        url('https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format&fit=crop&q=80&w=1920');
-            background-size: cover;
-            background-position: center;
-            padding: 140px 0;
+            background: linear-gradient(rgba(244, 247, 246, 0.8), rgba(255, 241, 242, 0.95)), 
+                        url('https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format&fit=crop&q=80&w=1920') center/cover fixed !important;
+            min-height: 85vh; /* 加高大圖區塊，氣勢全開 */
+            display: flex;
+            align-items: center;
         }
 
         .featured-banner {
-            background: linear-gradient(to right, rgba(233, 85, 19, 0.9), rgba(251, 146, 60, 0.8)), 
-                        url('https://images.unsplash.com/photo-1550572566-959c71b641e1?auto=format&fit=crop&q=80&w=1920');
-            background-size: cover;
-            background-position: center;
-            border-radius: 40px;
-            padding: 100px 50px;
-            color: white;
-            margin-top: 60px;
-            text-align: center;
-            box-shadow: 0 25px 50px rgba(233, 85, 19, 0.2);
+            background: linear-gradient(to right, rgba(255, 106, 0, 0.9), rgba(255, 0, 85, 0.8)), 
+                        url('https://images.unsplash.com/photo-1550572566-959c71b641e1?auto=format&fit=crop&q=80&w=1920') center/cover fixed !important;
+            padding: 100px 40px !important;
         }
 
-        /* 📱 響應式排版 (手機與平板專屬) */
-        @media (max-width: 768px) {
-            /* 導覽列改為上下置中排列 */
-            .top-nav {
-                padding: 1rem !important; 
-                flex-direction: column !important; 
-                justify-content: center !important;
-                gap: 15px !important;
-            }
-            .top-nav a.navbar-brand h2 {
-                font-size: 1.8rem !important; 
-                text-align: center;
-                margin: 0 !important;
-            }
-            .top-nav > div {
-                width: 100%;
-                justify-content: center !important; 
-                gap: 15px !important; 
-                flex-wrap: wrap !important; 
-            }
-            .nav-link-custom {
-                font-size: 1.05rem !important; 
-            }
+        /* 🌟 讓卡片大一點，不再擠在一起 */
+        .feature-card {
+            padding: 50px 40px !important; /* 增加內距，讓卡片變肥變大 */
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
 
-            /* 首頁大圖區塊縮小 */
-            .hero-section {
-                padding: 80px 20px;
-            }
-            .hero-section h1 {
-                font-size: 2.5rem !important; /* 原本太大了，手機縮小 */
-            }
-            .hero-section p {
-                font-size: 1.2rem !important;
-            }
-            .hero-section .btn {
-                padding: 12px 30px !important;
-                font-size: 1.2rem !important;
-            }
-
-            /* 推薦橫幅縮小 */
-            .featured-banner {
-                padding: 50px 20px;
-                border-radius: 25px;
-                margin-top: 30px;
-            }
-            .featured-banner h2 {
-                font-size: 2rem !important;
-            }
-            .featured-banner p {
-                font-size: 1.1rem !important;
-            }
-            .featured-banner .btn {
-                padding: 10px 25px !important;
-                font-size: 1.2rem !important;
-            }
+        /* 首頁專屬徽章 */
+        .hero-badge {
+            background: linear-gradient(135deg, var(--c-orange-glow), var(--c-pink-neon));
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.3), inset 0 2px 0 rgba(255,255,255,0.4);
+            border: 1px solid rgba(255,255,255,0.3);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
         }
     </style>
-	<script src="HTML/protect.js"></script>
+
+    <script src="HTML/jquery-4.0.0.min.js"></script>
+    <script src="HTML/protect.js"></script>
 </head>
 
 <body class="frontend">
 
-    <nav class="top-nav d-flex justify-content-between align-items-center sticky-top shadow-sm">
-        <a href="index.html" class="text-decoration-none navbar-brand">
-            <h2 class="mb-0 fw-bold" style="color: var(--theme-orange-deep);">🛍️ 活力購物網</h2>
+    <nav class="top-nav d-flex justify-content-between align-items-center sticky-top">
+        <a href="index.html" class="brand-logo text-decoration-none">
+            <i class="fa-solid fa-bag-shopping"></i> 活力購物網
         </a>
-        <div class="d-flex gap-5 align-items-center"> 
-            <a href="index.html" class="nav-link-custom text-decoration-none text-dark fw-bold">首頁</a>
-            <a href="HTML/products_all.html" class="nav-link-custom text-decoration-none text-dark fw-bold">所有商品</a>
-            
-            <a href="HTML/cart.html" class="nav-link-custom text-decoration-none text-dark fw-bold">
-                🛒 購物車 <span id="cart-count-badge" class="cart-badge">0</span>
+        <div class="nav-links d-flex gap-4 gap-lg-5 align-items-center">
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-house me-1"></i> 首頁</a>
+            <a href="HTML/products_all.html" class="nav-item"><i class="fa-solid fa-seedling me-1"></i> 所有商品</a>
+            <a href="HTML/cart.html" class="nav-item">
+                <i class="fa-solid fa-cart-shopping me-1"></i> 購物車 
+                <span id="cart-count-badge" class="cart-badge" style="display: none;">0</span>
             </a>
-            <a href="HTML/login.html" class="nav-link-custom text-decoration-none text-muted small">管理入口</a>
+            <a href="HTML/login.html" class="nav-item text-muted" style="font-size: 1.05rem !important;">
+                <i class="fa-solid fa-user-shield me-1"></i> 管理入口
+            </a>
+			
         </div>
     </nav>
 
     <header class="hero-section text-center">
-        <div class="container">
-            <h1 class="display-2 fw-bold mb-4" style="color: var(--theme-orange-deep);">讓健康成為一種習慣</h1>
-            <p class="fs-3 text-muted mb-5">專業研發、天然純淨，為您與家人的健康撐起防護傘</p>
-            <a href="HTML/products_all.html" class="btn btn-yanni btn-lg px-5 py-3 fs-3 shadow-lg" style="background-color: var(--theme-orange-deep); color: white; border-radius: 50px; font-weight: bold; border: none;">
-                🚀 立即選購
+        <div class="container position-relative" style="z-index: 2;">
+            <div class="hero-badge">✨ 2026 年度最佳營養品牌</div>
+            
+            <h1 class="hero-title display-2 fw-bold mb-4" style="line-height: 1.2;">
+                讓健康<br>成為一種<span style="color: var(--c-pink-neon);">習慣</span>
+            </h1>
+            
+            <p class="fs-4 text-muted mb-5 fw-bold" style="letter-spacing: 1px;">專業研發、天然純淨，為您與家人的健康撐起防護傘</p>
+            
+            <a href="HTML/products_all.html" class="btn btn-legendary fs-3 px-5 py-3">
+                立即選購 <i class="fa-solid fa-arrow-right ms-2"></i>
             </a>
         </div>
     </header>
 
-    <main class="container my-5">
-        <section class="featured-banner">
-            <h2 class="display-4 fw-bold mb-3">熱銷精選推薦 🔥</h2>
-            <p class="fs-3 mb-4">萬人見證的明星產品，限時優惠進行中</p>
-            <a href="HTML/products_all.html" class="btn btn-light fw-bold px-5 py-3 fs-4 rounded-pill shadow" style="color: var(--theme-orange-deep);">
-                查看推薦商品
+    <main class="container py-5 my-4">
+        
+        <div class="text-center mb-5 pb-3">
+            <h2 class="display-5 fw-bold" style="color: var(--text-dark); letter-spacing: -1px;">三大核心承諾</h2>
+            <div class="mx-auto mt-3 mb-4" style="width: 80px; height: 5px; background: linear-gradient(90deg, var(--c-orange-glow), var(--c-pink-neon)); border-radius: 10px;"></div>
+            <p class="fs-4 text-muted fw-bold">用最嚴苛的標準，打造最純粹的健康體驗</p>
+        </div>
+
+        <div class="row g-5"> 
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card text-center">
+                    <div class="icon-circle"><i class="fa-solid fa-leaf"></i></div>
+                    <h3 class="fw-bold mb-3 fs-2 text-dark">天然成分</h3>
+                    <p class="text-muted fs-5 mb-0">嚴選全球優質原料，純淨無負擔，給身體最純粹的營養。</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card text-center">
+                    <div class="icon-circle"><i class="fa-solid fa-flask-vial"></i></div>
+                    <h3 class="fw-bold mb-3 fs-2 text-dark">專業研發</h3>
+                    <p class="text-muted fs-5 mb-0">專業醫學團隊研發，科學比例配方，吸收率極致提升。</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card text-center">
+                    <div class="icon-circle"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3 class="fw-bold mb-3 fs-2 text-dark">安心保證</h3>
+                    <p class="text-muted fs-5 mb-0">通過多項國際 SGS 認證，層層把關，食安絕對無虞。</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="featured-banner mt-5">
+            <h2 class="display-3 fw-bold mb-3"><i class="fa-solid fa-fire me-3 text-warning"></i>熱銷精選推薦</h2>
+            <p class="fs-3 mb-5 fw-bold" style="opacity: 0.9;">萬人見證的明星產品，限時優惠進行中</p>
+            <a href="HTML/products_all.html" class="btn btn-light fw-bold px-5 py-3 fs-3 rounded-pill" style="color: var(--c-orange-glow); box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: 0.3s;" onmouseover="this.style.transform='scale(1.05) translateY(-5px)'" onmouseout="this.style.transform='scale(1) translateY(0)'">
+                <i class="fa-solid fa-star text-warning me-2"></i>查看推薦商品
             </a>
         </section>
 
-        <div class="row g-5 mt-5"> 
-            <div class="col-md-4 text-center p-4">
-                <div style="font-size: 4rem;" class="mb-3">🌿</div>
-                <h3 class="fw-bold">天然成分</h3>
-                <p class="text-muted fs-5">嚴選全球優質原料，純淨無負擔。</p>
-            </div>
-            <div class="col-md-4 text-center p-4">
-                <div style="font-size: 4rem;" class="mb-3">🧪</div>
-                <h3 class="fw-bold">專業研發</h3>
-                <p class="text-muted fs-5">專業團隊研發，科學比例配方。</p>
-            </div>
-            <div class="col-md-4 text-center p-4">
-                <div style="font-size: 4rem;" class="mb-3">🛡️</div>
-                <h3 class="fw-bold">安心保證</h3>
-                <p class="text-muted fs-5">通過多項國際認證，食安無虞。</p>
-            </div>
-        </div>
     </main>
 
-    <footer class="py-5 bg-white border-top">
-        <div class="container text-center text-muted">
-            <p class="fs-5">© 2026 活力購物網 - 您最信賴的營養夥伴</p>
+    <footer class="py-5 text-center mt-5" style="border-top: 1px solid var(--glass-border); background: rgba(255,255,255,0.4);">
+        <div class="container text-muted">
+            <div class="mb-4">
+				<a href="https://github.com/yihua0988/1150311JSSQL" target="_blank" style="text-decoration: none; color: inherit;">
+				<i class="fa-brands fa-github fs-1 mx-3" style="cursor: pointer; transition: 0.3s;" 
+				onmouseover="this.style.transform='scale(1.2)'; this.style.color='#24292f'" 
+				onmouseout="this.style.transform='scale(1)'; this.style.color='inherit'"></i>
+				</a>
+                <i class="fa-brands fa-facebook fs-1 mx-3" style="cursor: pointer; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'; this.style.color='var(--c-ocean-blue)'" onmouseout="this.style.transform='scale(1)'; this.style.color='inherit'"></i>
+                <i class="fa-brands fa-instagram fs-1 mx-3" style="cursor: pointer; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'; this.style.color='var(--c-pink-neon)'" onmouseout="this.style.transform='scale(1)'; this.style.color='inherit'"></i>
+                <i class="fa-brands fa-line fs-1 mx-3" style="cursor: pointer; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'; this.style.color='var(--c-mint-green)'" onmouseout="this.style.transform='scale(1)'; this.style.color='inherit'"></i>
+            </div>
+            <p class="fs-5 fw-bold mb-2" style="color: var(--c-rose-red);">2026洪益華動態網頁實作測試 - 非正式網站請勿留真實個資</p>
+            <p class="fs-6 fw-bold">© 2026 活力購物網 - 您最信賴的營養夥伴</p>
         </div>
     </footer>
 
     <script>
-        function updateCartBadge() {
-            // 1. 從 localStorage 抓取資料
-            const cart = JSON.parse(localStorage.getItem('northwind_cart')) || [];
-            
-            // 2. 計算「總件數」(Quantity 總和)
-            const totalQuantity = cart.reduce((sum, item) => sum + (parseInt(item.quantity) || 0), 0);
-            
-            const badge = document.getElementById('cart-count-badge');
-            
-            if (badge) {
-                badge.innerText = totalQuantity;
+        $(function() {
+            // 購物車徽章更新
+            function updateCartBadge() {
+                let cart = JSON.parse(localStorage.getItem('northwind_cart')) || [];
+                let totalQty = cart.reduce((sum, item) => sum + (parseInt(item.quantity) || 0), 0);
+                let $badge = $('#cart-count-badge');
                 
-                // 3. 判斷顯示邏輯：0 件就藏起來，大於 0 就出現
-                if (totalQuantity === 0) {
-                    badge.style.display = 'none';
+                if (totalQty > 0) {
+                    $badge.text(totalQty).fadeIn(200);
+                    $badge.css('transform', 'translateY(-6px)');
+                    setTimeout(() => $badge.css('transform', 'translateY(-2px)'), 200);
                 } else {
-                    badge.style.display = 'inline-block';
+                    $badge.fadeOut(200);
                 }
             }
-        }
 
-        // 初始化
-        updateCartBadge();
-        
-        // 監聽 storage 事件（當在別的標籤頁修改購物車時，這頁也會動）
-        window.addEventListener('storage', updateCartBadge);
-        // 監聽焦點（當從商品頁跳回首頁時，立刻重新計算）
-        window.addEventListener('focus', updateCartBadge);
+            updateCartBadge();
+            $(window).on('storage focus', updateCartBadge);
+
+            // 導覽列滑動特效 (加上毛玻璃動態強化)
+            $(window).on('scroll', function() {
+                if ($(this).scrollTop() > 50) {
+                    $('.top-nav').css({
+                        'padding': '0.8rem 3rem', 
+                        'background': 'rgba(255, 255, 255, 0.85)',
+                        'box-shadow': '0 10px 30px rgba(59, 130, 246, 0.15)'
+                    });
+                } else {
+                    $('.top-nav').css({
+                        'padding': '1.2rem 3rem', 
+                        'background': 'rgba(255, 255, 255, 0.5)',
+                        'box-shadow': '0 4px 30px rgba(0, 0, 0, 0.05)'
+                    });
+                }
+            });
+        });
     </script>
 </body>
 </html>

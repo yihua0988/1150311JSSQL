@@ -4,199 +4,219 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>👥 客戶名單管理 - 活力電商後台</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="style.css?v=1.2" rel="stylesheet">
+    
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css?v=3.4" rel="stylesheet">
+    
     <style>
+        /* =========================================
+           ✨ 客戶管理專屬排版 (修正衝突與 3D 質感化)
+           ========================================= */
+        
+        /* 🌟 1. 側邊欄文字顏色與點擊 (Active) 橘黃色高光特效 */
+        .sidebar a.nav-item { 
+            color: rgba(255, 255, 255, 0.85) !important; 
+            text-decoration: none !important; 
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent; 
+        }
+        .sidebar a.nav-item:hover { color: #ffffff !important; }
+
+        .sidebar a.nav-item:active, 
+        .sidebar a.nav-item.active { 
+            color: #FFD700 !important; 
+            background: linear-gradient(90deg, rgba(255, 106, 0, 0.15) 0%, rgba(255, 255, 255, 0) 100%) !important; 
+            border-left: 4px solid #FF6A00 !important; 
+        }
+
+        .sidebar a.nav-item:active i,
+        .sidebar a.nav-item.active i {
+            color: #FF6A00 !important; 
+            transform: scale(1.1); 
+        }
+
+        /* 🌟 2. 搜尋列 3D 化 */
+        .search-bar-wrapper { position: relative; width: 100%; max-width: 500px; }
+        .search-bar-wrapper i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); transition: 0.3s; }
+        
+        .search-bar {
+            border-radius: 50px; padding-left: 45px !important;
+            border: 1px solid var(--glass-border) !important;
+            background: rgba(255,255,255,0.8);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+            font-weight: bold; color: var(--text-dark);
+            transition: all 0.3s;
+        }
+        .search-bar:focus {
+            box-shadow: 0 0 0 4px rgba(255, 106, 0, 0.15), inset 0 2px 5px rgba(0,0,0,0.02) !important;
+            border-color: var(--c-orange-glow) !important; background: #ffffff;
+            outline: none !important;
+        }
+        .search-bar:focus + i { color: var(--c-orange-glow); }
+
+        /* 🌟 3. 按鈕全域去除藍色邊框與光圈 */
+        .btn:focus, .btn:active { outline: none !important; box-shadow: none !important; }
+
+        /* 🌟 4. 表格卡片質感 */
         .table-card {
-            border-radius: 30px !important;
-            background: #ffffff;
-        }
-        
-        /* 🌟 表格標頭與內容：強制不換行，讓它自然左右滑動，不會擠斷文字 */
-        .table thead th, .table tbody td {
-            white-space: nowrap !important;
-            vertical-align: middle;
-        }
-        
-        .table thead th {
-            background-color: #f8f9fa;
-            font-weight: 700;
-            color: #666;
-            padding: 1.2rem 1rem;
+            background: #ffffff !important;
+            border-radius: 25px !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03) !important;
         }
 
-        /* 🌟 永遠跟隨螢幕中央的懸浮追蹤層 */
-        .sticky-arrow-wrapper {
-            position: sticky;
-            top: 50vh; /* 永遠鎖定在螢幕高度 50% 的位置 */
-            z-index: 100;
-            width: 100%;
-            height: 0; /* 本身不佔據畫面空間 */
-            pointer-events: none; /* 讓點擊穿透，不會擋住滑動 */
+        /* 🌟 5. 大表格專屬全域懸浮箭頭 (手機版水平滑動專用) */
+        .scroll-arrow-global {
+            display: none; position: fixed !important; top: 50vh !important; transform: translateY(-50%);
+            z-index: 9999 !important; width: 45px; height: 45px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95); border: 2px solid var(--c-orange-glow);
+            color: var(--c-orange-glow); font-size: 1.2rem; align-items: center; justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 106, 0, 0.3); cursor: pointer; transition: opacity 0.3s ease;
+        }
+        #arrow-left { left: 5px; opacity: 0; }
+        #arrow-right { right: 5px; opacity: 0; }
+
+        /* 🌟 6. 資料分頁按鈕美化 (Pagination) */
+        .pagination-container { margin-top: 20px; border-top: 1px solid var(--glass-border); padding-top: 15px; }
+        .pagination .page-item .page-link {
+            color: var(--text-muted);
+            border: none;
+            border-radius: 50% !important;
+            margin: 0 4px;
+            width: 38px; height: 38px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; transition: 0.3s;
+            background: transparent;
+        }
+        .pagination .page-item.active .page-link {
+            background: linear-gradient(135deg, var(--c-ocean-blue), #2563EB);
+            color: white; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+        }
+        .pagination .page-item .page-link:hover:not(.active) {
+            background: #F8FAFC; color: var(--c-ocean-blue);
+        }
+        .pagination .page-item.disabled .page-link {
+            color: #cbd5e1; cursor: not-allowed; background: transparent;
         }
 
-        /* 🌟 半透明毛玻璃箭頭樣式 */
-        .scroll-arrow {
-            display: none; /* 預設電腦版隱藏 */
-            position: absolute;
-            transform: translateY(-50%);
-            width: 42px;
-            height: 42px;
-            background: rgba(255, 255, 255, 0.85); /* 半透明白色 */
-            backdrop-filter: blur(5px); /* 高級毛玻璃特效 */
-            -webkit-backdrop-filter: blur(5px); /* 支援 iOS */
-            border: 1px solid rgba(233, 85, 19, 0.2);
-            border-radius: 50%;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            color: var(--theme-orange-deep);
-            font-weight: 900;
-            font-size: 1.3rem;
-            text-align: center;
-            line-height: 38px;
-            cursor: pointer;
-            transition: opacity 0.3s ease;
-            user-select: none;
-            pointer-events: auto; /* 恢復箭頭本身的點擊能力 */
-        }
-
-        /* 隱藏原生滾動條讓畫面更乾淨 */
-        .table-responsive::-webkit-scrollbar {
-            height: 6px;
-        }
-        .table-responsive::-webkit-scrollbar-thumb {
-            background-color: #e0e0e0;
-            border-radius: 10px;
-        }
-
-        /* 📱 響應式排版 (平板尺寸調整) */
-        @media (max-width: 992px) {
-            .table-card {
-                padding: 1.5rem !important;
-                border-radius: 20px !important;
-            }
-        }
-
-        /* 📱 響應式排版 (手機尺寸壓縮) */
+        /* 🌟 7. 手機版排版響應式 */
         @media (max-width: 768px) {
-            .page-title {
-                font-size: 1.5rem !important; 
-            }
-            .table-card {
-                padding: 1rem !important; 
-                border-radius: 15px !important;
-            }
-            .table thead th, .table tbody td {
-                padding: 0.8rem 0.5rem !important;
-                font-size: 0.95rem;
-            }
-            #searchInput {
-                max-width: 100% !important;
-                font-size: 0.95rem !important;
-                padding: 10px 15px !important;
-            }
-            .action-buttons {
-                width: 100%;
-                display: flex;
-                gap: 10px !important;
-            }
-            .action-buttons button {
-                flex: 1; 
-                padding: 8px !important;
-                font-size: 0.9rem !important;
-            }
-
-            /* 手機版顯示懸浮箭頭 */
-            .scroll-arrow {
-                display: block;
-            }
-            /* 微調箭頭位置，讓它完美貼著邊緣 */
-            .scroll-arrow-left { left: -5px; }
-            .scroll-arrow-right { right: -5px; }
+            .table-card { padding: 1rem !important; border-radius: 15px !important; }
+            .action-buttons { width: 100%; display: flex; gap: 10px !important; }
+            .action-buttons button { flex: 1; padding: 8px !important; font-size: 0.9rem !important; }
+            
+            .scroll-arrow-global { display: flex !important; } /* 顯示水平大箭頭 */
+            
+            .table-responsive { padding-bottom: 10px !important; }
+            .table-responsive::-webkit-scrollbar { height: 6px !important; display: block !important; }
+            .table-responsive::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #FF6A00, #FF0055) !important; border-radius: 10px !important; }
         }
     </style>
-<script src="protect.js"></script>
+
+    <script src="jquery-4.0.0.min.js"></script>
+    <script src="protect.js"></script>
 </head>
+
 <body class="backend">
+
     <div class="app-container">
         <nav class="sidebar">
-            <h2 class="mb-4">🛍️ 系統後台</h2>
+            <h2 class="mb-4 fw-bold text-white">
+                <i class="fa-solid fa-gauge-high me-2" style="color: var(--c-orange-glow);"></i>系統後台
+            </h2>
             <div class="mb-4 px-2 py-3 border-bottom border-white border-opacity-25">
-                <small class="text-white-50 d-block mb-1">管理權限已驗證</small>
+                <small class="text-white-50 d-block mb-1"><i class="fa-solid fa-shield-check me-1"></i>管理權限已驗證</small>
                 <span id="admin-display-name" class="text-white fw-bold fs-4">管理員</span>
             </div>
-            <a href="admin.html" class="nav-item">📊 營運儀表板</a>
-            <a href="orders.html" class="nav-item">📋 訂單管理</a>
-            <a href="customers.html" class="nav-item active">👥 客戶管理</a>
-            <a href="products.html" class="nav-item">📦 庫存管理</a>
+            
+            <a href="admin.html" class="nav-item"><i class="fa-solid fa-chart-pie me-2"></i> 營運儀表板</a>
+            <a href="orders.html" class="nav-item"><i class="fa-solid fa-clipboard-list me-2"></i> 訂單管理</a> 
+            <a href="customers.html" class="nav-item active"><i class="fa-solid fa-users me-2"></i> 客戶管理</a>
+            <a href="products.html" class="nav-item"><i class="fa-solid fa-boxes-stacked me-2"></i> 庫存管理</a>
+            
             <div style="flex-grow: 1;"></div> 
+
             <hr class="text-white-50">
-            <a href="#" onclick="handleLogout()" class="nav-item text-danger bg-white bg-opacity-10">🚪 登出系統</a>
-            <a href="../index.html" class="nav-item text-muted small mt-2">⬅️ 返回商店前台</a>
+            <a href="#" onclick="handleLogout()" class="nav-item text-white mt-3" style="background: rgba(220, 38, 38, 0.8) !important;">
+                <i class="fa-solid fa-arrow-right-from-bracket me-2"></i> 登出系統
+            </a>
+            <a href="../index.html" class="nav-item text-white-50 small mt-2">
+                <i class="fa-solid fa-store me-2"></i> 返回商店前台
+            </a>
         </nav>
 
         <main class="main-content">
             <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
-                <h1 class="page-title mb-0" id="page-title" style="font-weight: 900;">客戶名單管理 👥</h1>
+                <h1 class="page-title mb-0 text-dark fw-bold" id="page-title">
+                    <i class="fa-solid fa-users me-2" style="color: var(--c-ocean-blue);"></i>客戶名單管理
+                </h1>
                 <div class="action-buttons d-flex gap-3">
-                    <button class="btn btn-success px-4 py-2 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#addModal">＋ 新增客戶</button>
-                    <button class="btn btn-outline-dark fw-bold bg-white shadow-sm" onclick="toggleView()">🗑️ 客戶回收桶</button>
+                    <button class="btn fw-bold shadow-sm rounded-pill text-white px-4" style="background: linear-gradient(135deg, var(--c-mint-green), #34D399); border: none;" data-bs-toggle="modal" data-bs-target="#addModal">
+                        <i class="fa-solid fa-user-plus me-1"></i> 新增客戶
+                    </button>
+                    <button class="btn btn-light fw-bold shadow-sm rounded-pill px-4" style="border: 1px solid var(--glass-border); color: var(--text-dark);" onclick="toggleView()">
+                        <i class="fa-solid fa-trash-can-arrow-up me-1"></i> 客戶回收桶
+                    </button>
                 </div>
             </div>
 
             <div class="mb-4">
-                <input type="text" id="searchInput" class="form-control form-control-lg shadow-sm" placeholder="🔍 搜尋客戶姓名、電話或地址..." style="max-width: 500px; border-radius: 50px; padding-left: 20px;">
+                <div class="search-bar-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" class="form-control form-control-lg search-bar" placeholder="搜尋客戶姓名、電話或地址...">
+                </div>
             </div>
 
-            <div class="card border-0 shadow-sm p-4 table-card position-relative">
-                
-                <div class="sticky-arrow-wrapper">
-                    <div id="arrow-left" class="scroll-arrow scroll-arrow-left" onclick="scrollTable(-150)" style="opacity: 0; pointer-events: none;">❮</div>
-                    <div id="arrow-right" class="scroll-arrow scroll-arrow-right" onclick="scrollTable(150)">❯</div>
-                </div>
+            <div id="arrow-left" class="scroll-arrow-global"><i class="fa-solid fa-chevron-left"></i></div>
+            <div id="arrow-right" class="scroll-arrow-global"><i class="fa-solid fa-chevron-right"></i></div>
 
+            <div class="card border-0 shadow-sm p-4 table-card position-relative">
                 <div class="table-responsive" id="table-container">
                     <table class="table table-hover align-middle mb-0">
                         <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>客戶姓名</th>
-                                <th>聯絡電話</th>
-                                <th>收件地址</th>
-                                <th>操作</th>
+                                <th><i class="fa-solid fa-hashtag me-1"></i>ID</th>
+                                <th><i class="fa-solid fa-user me-1"></i>客戶姓名</th>
+                                <th><i class="fa-solid fa-phone me-1"></i>聯絡電話</th>
+                                <th><i class="fa-solid fa-map-location-dot me-1"></i>收件地址</th>
+                                <th><i class="fa-solid fa-sliders me-1"></i>操作</th>
                             </tr>
                         </thead>
                         <tbody id="customer-list">
-                            <tr><td colspan="5" class="text-center py-5">資料讀取中...</td></tr>
+                            <tr><td colspan="5" class="text-center py-5 text-muted"><i class="fa-solid fa-spinner fa-spin me-2"></i>資料讀取中...</td></tr>
                         </tbody>
                     </table>
                 </div>
                 
+                <div class="pagination-container d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div class="text-muted small fw-bold" id="pagination-info">顯示 0 筆資料</div>
+                    <nav>
+                        <ul class="pagination mb-0" id="pagination-controls">
+                            </ul>
+                    </nav>
+                </div>
+
             </div>
         </main>
     </div>
 
     <div class="modal fade" id="addModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content" style="border-radius: 20px; border: none;">
+            <div class="modal-content" style="border-radius: 25px; border: none; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold">📝 新增客戶資料</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    <h5 class="modal-title fw-bold text-dark">
+                        <i class="fa-solid fa-user-pen me-2" style="color: var(--c-ocean-blue);"></i>新增客戶資訊
+                    </h5>
+                    <button type="button" class="btn border-0 text-muted fs-4 p-0 m-0" data-bs-dismiss="modal" style="transition: 0.3s;" onmouseover="this.style.color='var(--c-rose-red)'" onmouseout="this.style.color=''">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
                 </div>
                 <div class="modal-body p-4">
                     <form id="addForm">
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">客戶姓名</label>
-                            <input type="text" id="in_name" class="form-control form-control-lg" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">聯絡電話</label>
-                            <input type="text" id="in_phone" class="form-control form-control-lg" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">收件地址</label>
-                            <input type="text" id="in_address" class="form-control form-control-lg" required>
-                        </div>
-                        <button type="submit" class="btn btn-success w-100 py-3 mt-3 fs-5 fw-bold shadow-sm" style="border-radius: 50px;">確認新增</button>
+                        <div class="mb-3"><label class="form-label fw-bold text-muted small">客戶姓名</label><input type="text" id="in_name" class="form-control form-control-lg fw-bold" style="border-radius: 15px;" required></div>
+                        <div class="mb-3"><label class="form-label fw-bold text-muted small">聯絡電話</label><input type="text" id="in_phone" class="form-control form-control-lg fw-bold" style="border-radius: 15px;" required></div>
+                        <div class="mb-4"><label class="form-label fw-bold text-muted small">收件地址</label><input type="text" id="in_address" class="form-control form-control-lg fw-bold" style="border-radius: 15px;" required></div>
+                        <button type="submit" class="btn fw-bold w-100 py-3 fs-5 shadow-sm text-white" style="border-radius: 50px; background: linear-gradient(135deg, var(--c-mint-green), #34D399); border: none;"><i class="fa-solid fa-check me-2"></i>確認新增</button>
                     </form>
                 </div>
             </div>
@@ -205,27 +225,22 @@
 
     <div class="modal fade" id="editModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content" style="border-radius: 20px; border: 3px solid var(--theme-orange-deep);">
+            <div class="modal-content" style="border-radius: 25px; border: none; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold">✏️ 修改客戶資訊</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    <h5 class="modal-title fw-bold text-dark">
+                        <i class="fa-solid fa-user-pen me-2" style="color: var(--c-ocean-blue);"></i>修改客戶資訊
+                    </h5>
+                    <button type="button" class="btn border-0 text-muted fs-4 p-0 m-0" data-bs-dismiss="modal" style="transition: 0.3s;" onmouseover="this.style.color='var(--c-rose-red)'" onmouseout="this.style.color=''">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
                 </div>
                 <div class="modal-body p-4">
                     <form id="editForm">
                         <input type="hidden" id="edit_id">
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">客戶姓名</label>
-                            <input type="text" id="edit_name" class="form-control form-control-lg border-primary" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">聯絡電話</label>
-                            <input type="text" id="edit_phone" class="form-control form-control-lg border-success" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">收件地址</label>
-                            <input type="text" id="edit_address" class="form-control form-control-lg" required>
-                        </div>
-                        <button type="submit" class="btn btn-success w-100 py-3 mt-3 fs-5 fw-bold shadow-sm" style="border-radius: 50px;">✅ 儲存修改</button>
+                        <div class="mb-3"><label class="form-label fw-bold text-muted small">客戶姓名</label><input type="text" id="edit_name" class="form-control form-control-lg fw-bold" style="border-radius: 15px;" required></div>
+                        <div class="mb-3"><label class="form-label fw-bold text-muted small">聯絡電話</label><input type="text" id="edit_phone" class="form-control form-control-lg fw-bold" style="border-radius: 15px;" required></div>
+                        <div class="mb-4"><label class="form-label fw-bold text-muted small">收件地址</label><input type="text" id="edit_address" class="form-control form-control-lg fw-bold" style="border-radius: 15px;" required></div>
+                        <button type="submit" class="btn btn-legendary fw-bold w-100 py-3 fs-5 shadow-sm" style="border-radius: 50px; border: none; background: linear-gradient(135deg, var(--c-ocean-blue), #2563EB); color: white;"><i class="fa-solid fa-floppy-disk me-2"></i>儲存修改</button>
                     </form>
                 </div>
             </div>
@@ -235,57 +250,18 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="Sk2edwpokS.js"></script>
+    <script src="ui-helper.js"></script>
 
     <script>
         const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         let showDeleted = false;
+        
+        // 🌟 分頁需要的變數
         let allCustomers = [];
+        let currentFiltered = []; 
+        let currentPage = 1;      
+        const rowsPerPage = 10;   
 
-        // 登入驗證
-        const adminData = localStorage.getItem('admin_user');
-        if (!adminData) window.location.href = 'login.html';
-        else document.getElementById('admin-display-name').innerText = JSON.parse(adminData).username;
-
-        // 🌟 懸浮箭頭邏輯
-        const tableContainer = document.getElementById('table-container');
-        const arrowLeft = document.getElementById('arrow-left');
-        const arrowRight = document.getElementById('arrow-right');
-
-        function updateArrows() {
-            if (tableContainer.scrollWidth <= tableContainer.clientWidth) {
-                arrowLeft.style.opacity = '0';
-                arrowLeft.style.pointerEvents = 'none';
-                arrowRight.style.opacity = '0';
-                arrowRight.style.pointerEvents = 'none';
-                return;
-            }
-
-            if (tableContainer.scrollLeft > 0) {
-                arrowLeft.style.opacity = '1';
-                arrowLeft.style.pointerEvents = 'auto';
-            } else {
-                arrowLeft.style.opacity = '0';
-                arrowLeft.style.pointerEvents = 'none';
-            }
-
-            if (Math.ceil(tableContainer.scrollLeft + tableContainer.clientWidth) >= tableContainer.scrollWidth) {
-                arrowRight.style.opacity = '0';
-                arrowRight.style.pointerEvents = 'none';
-            } else {
-                arrowRight.style.opacity = '1';
-                arrowRight.style.pointerEvents = 'auto';
-            }
-        }
-
-        // 點擊箭頭滑動表格
-        function scrollTable(amount) {
-            tableContainer.scrollBy({ left: amount, behavior: 'smooth' });
-        }
-
-        tableContainer.addEventListener('scroll', updateArrows);
-        window.addEventListener('resize', updateArrows);
-
-        // 1. 抓取資料
         async function fetchCustomers() {
             try {
                 const { data, error } = await client
@@ -296,39 +272,114 @@
 
                 if (error) throw error;
                 allCustomers = data;
-                render(data);
+                
+                applyFilters();
             } catch (err) {
                 console.error(err);
-                document.getElementById('customer-list').innerHTML = `<tr><td colspan="5" class="text-center text-danger py-5">讀取失敗：${err.message}</td></tr>`;
+                document.getElementById('customer-list').innerHTML = `<tr><td colspan="5" class="text-center text-danger py-5"><i class="fa-solid fa-triangle-exclamation me-2"></i>讀取失敗：${err.message}</td></tr>`;
             }
         }
 
-        // 2. 渲染表格
-        function render(list) {
+        // 🌟 執行搜尋過濾
+        function applyFilters() {
+            const key = document.getElementById('searchInput').value.toLowerCase();
+            currentFiltered = allCustomers.filter(c => 
+                (c.first_name || '').toLowerCase().includes(key) || 
+                (c.business_phone || '').includes(key) ||
+                (c.address || '').toLowerCase().includes(key)
+            );
+            
+            currentPage = 1; 
+            renderPage();
+        }
+
+        // 🌟 根據當前頁碼切出要顯示的資料
+        function renderPage() {
+            const totalRows = currentFiltered.length;
+            const totalPages = Math.ceil(totalRows / rowsPerPage) || 1;
+            
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+
+            const startIdx = (currentPage - 1) * rowsPerPage;
+            const endIdx = startIdx + rowsPerPage;
+            const pageData = currentFiltered.slice(startIdx, endIdx);
+
+            renderTable(pageData);
+            renderPagination(totalRows, totalPages);
+        }
+
+        // 🌟 渲染表格 (💡 修正巢狀反引號造成的編輯器錯誤)
+        function renderTable(list) {
             const tbody = document.getElementById('customer-list');
-            tbody.innerHTML = list.map(c => `
+            if(list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-5 text-muted fw-bold"><i class="fa-solid fa-folder-open me-2 fs-4"></i>目前沒有符合條件的名單</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(c => {
+                // 💡 將按鈕 HTML 獨立出來，並使用單引號 ('')，編輯器就不會錯亂了！
+                const toggleBtn = showDeleted 
+                    ? '<button class="btn btn-sm btn-light border fw-bold text-success" onclick="updateStatus(' + c.id + ', false)" title="還原"><i class="fa-solid fa-rotate-left"></i></button>' 
+                    : '<button class="btn btn-sm btn-light border fw-bold text-danger" onclick="updateStatus(' + c.id + ', true)" title="移至回收桶"><i class="fa-solid fa-trash"></i></button>';
+
+                return `
                 <tr>
-                    <td class="text-muted small">${c.id}</td>
-                    <td class="fw-bold fs-6 fs-md-5" style="color: var(--theme-orange-deep);">${c.first_name || '---'}</td>
+                    <td class="text-muted fw-bold">#${c.id}</td>
+                    <td class="fw-bold fs-6 fs-md-5" style="color: var(--c-ocean-blue);">${c.first_name || '---'}</td>
                     <td class="fw-bold text-dark">${c.business_phone || '---'}</td>
                     <td class="text-muted small" style="min-width: 150px;">${c.address || '未提供地址'}</td>
                     <td>
-                        <div class="btn-group">
-                            <button class="btn btn-sm btn-outline-dark fw-bold" onclick="openEditModal(${c.id})">✏️ 編輯</button>
-                            ${showDeleted 
-                                ? `<button class="btn btn-sm btn-outline-primary fw-bold" onclick="updateStatus(${c.id}, false)">還原</button>` 
-                                : `<button class="btn btn-sm btn-outline-danger fw-bold" onclick="updateStatus(${c.id}, true)">刪除</button>`}
+                        <div class="btn-group shadow-sm rounded-pill">
+                            <button class="btn btn-sm btn-light border fw-bold text-primary" onclick="openEditModal(${c.id})" title="編輯"><i class="fa-solid fa-pen"></i></button>
+                            ${toggleBtn}
                         </div>
                     </td>
-                </tr>`).join('');
-            
-            if(list.length === 0) tbody.innerHTML = `<tr><td colspan="5" class="text-center py-5 text-muted">目前名單是空的</td></tr>`;
-
-            // 資料渲染完畢後，檢查是否需要顯示箭頭
-            setTimeout(updateArrows, 100); 
+                </tr>`;
+            }).join('');
         }
 
-        // 3. 開啟編輯視窗並填入資料
+        // 🌟 繪製下方的分頁按鈕
+        function renderPagination(totalRows, totalPages) {
+            const info = document.getElementById('pagination-info');
+            const controls = document.getElementById('pagination-controls');
+
+            if (totalRows === 0) {
+                info.innerText = '目前沒有資料';
+                controls.innerHTML = '';
+                return;
+            }
+
+            const startDisplay = (currentPage - 1) * rowsPerPage + 1;
+            const endDisplay = Math.min(currentPage * rowsPerPage, totalRows);
+            info.innerHTML = `顯示第 <span class="text-primary">${startDisplay}</span> 到 <span class="text-primary">${endDisplay}</span> 筆，共 <span class="text-dark">${totalRows}</span> 筆`;
+
+            let html = '';
+            
+            html += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link shadow-sm" href="#" onclick="goToPage(${currentPage - 1}); return false;"><i class="fa-solid fa-angle-left"></i></a>
+                     </li>`;
+
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<li class="page-item ${currentPage === i ? 'active' : ''}">
+                            <a class="page-link shadow-sm" href="#" onclick="goToPage(${i}); return false;">${i}</a>
+                         </li>`;
+            }
+
+            html += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link shadow-sm" href="#" onclick="goToPage(${currentPage + 1}); return false;"><i class="fa-solid fa-angle-right"></i></a>
+                     </li>`;
+
+            controls.innerHTML = html;
+        }
+
+        // 🌟 點擊頁碼時觸發
+        window.goToPage = function(page) {
+            currentPage = page;
+            renderPage();
+            document.querySelector('.table-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
         function openEditModal(id) {
             const c = allCustomers.find(item => item.id === id);
             if (!c) return;
@@ -339,7 +390,6 @@
             new bootstrap.Modal(document.getElementById('editModal')).show();
         }
 
-        // 4. 送出修改
         document.getElementById('editForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const id = document.getElementById('edit_id').value;
@@ -349,15 +399,10 @@
                 address: document.getElementById('edit_address').value
             }).eq('id', id);
 
-            if (error) {
-                alert('修改失敗：' + error.message);
-            } else {
-                bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
-                fetchCustomers();
-            }
+            if (error) alert('修改失敗：' + error.message);
+            else { bootstrap.Modal.getInstance(document.getElementById('editModal')).hide(); fetchCustomers(); }
         });
 
-        // 5. 更新刪除狀態
         async function updateStatus(id, status) {
             const { error } = await client.from('customers').update({ is_deleted: status }).eq('id', id);
             if (!error) fetchCustomers();
@@ -365,11 +410,15 @@
 
         function toggleView() {
             showDeleted = !showDeleted;
-            document.getElementById('page-title').innerText = showDeleted ? '客戶回收桶 🗑️' : '客戶名單管理 👥';
+            const titleEl = document.getElementById('page-title');
+            if (showDeleted) {
+                titleEl.innerHTML = '<i class="fa-solid fa-trash-can-arrow-up me-2" style="color: var(--c-rose-red);"></i>客戶回收桶';
+            } else {
+                titleEl.innerHTML = '<i class="fa-solid fa-users me-2" style="color: var(--c-ocean-blue);"></i>客戶名單管理';
+            }
             fetchCustomers();
         }
 
-        // 6. 新增客戶
         document.getElementById('addForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const { error } = await client.from('customers').insert([{
@@ -383,24 +432,20 @@
                 bootstrap.Modal.getInstance(document.getElementById('addModal')).hide();
                 document.getElementById('addForm').reset();
                 fetchCustomers();
-            } else {
-                alert('新增失敗：' + error.message);
-            }
+            } else alert('新增失敗：' + error.message);
         });
 
-        // 7. 即時搜尋功能
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            const key = e.target.value.toLowerCase();
-            const filtered = allCustomers.filter(c => 
-                (c.first_name || '').toLowerCase().includes(key) || 
-                (c.business_phone || '').includes(key) ||
-                (c.address || '').toLowerCase().includes(key)
-            );
-            render(filtered);
+        $(function() {
+            
+            $('#searchInput').on('input', function() { applyFilters(); });
+
+            // 🌟 2. 啟動下方「大表格」的手機版水平滑動箭頭 (全域)
+            setupScrollArrows({
+                container: '#table-container', leftBtn: '#arrow-left', rightBtn: '#arrow-right',
+                scrollStep: 250, isGlobal: true, forceShowRight: true
+            });
         });
 
-        function handleLogout() { localStorage.removeItem('admin_user'); window.location.href = 'login.html'; }
-        
         fetchCustomers();
     </script>
 </body>

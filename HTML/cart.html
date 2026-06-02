@@ -3,71 +3,28 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>🛒 購物車 - 活力購物網</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="style.css?v=1.2" rel="stylesheet">
+    <title>購物車 - 活力購物網</title>
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css?v=3.1" rel="stylesheet">
+    
     <style>
-        :root {
-            --yanni-orange: #E95513;
-            --yanni-bg: #FDF5F2;
-            --text-dark: #333333;
-        }
-
-        body {
-            background-color: var(--yanni-bg);
-            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-            color: var(--text-dark);
-        }
-
-        .top-nav {
-            background: #ffffff;
-            padding: 1rem 2rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .navbar-brand {
-            color: var(--yanni-orange) !important;
-            font-weight: 800;
-        }
-
-        .cart-header { padding: 40px 0; }
-        .cart-header h1 { font-weight: 800; }
-
-        .card {
-            border: none;
-            border-radius: 24px;
-            background: #ffffff;
-        }
-
-        .table thead th, .table tbody td {
-            white-space: nowrap !important;
-            vertical-align: middle;
-        }
-
-        .table thead th {
-            border-bottom: 2px solid var(--yanni-bg);
-            color: #888;
-            font-weight: 600;
-            padding: 1.5rem 1rem;
-        }
-
+        /* =========================================
+           ✨ 購物車專屬微調 (其餘樣式皆由 style.css 接管)
+           ========================================= */
         .cart-item-img {
-            width: 60px;
-            height: 60px;
+            width: 70px;
+            height: 70px;
             object-fit: contain; 
-            border-radius: 12px;
-            background-color: #fdf5f2;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.8);
             padding: 5px;
             margin-right: 15px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
 
-        /* 🌟 桌機版商品名稱寬度 */
         .product-name-cell {
-            max-width: 10em; 
+            max-width: 12em; 
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -75,141 +32,67 @@
             vertical-align: middle;
         }
 
-        .btn-yanni {
-            background-color: var(--yanni-orange);
-            color: white;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: 0.3s;
-            border: none;
-        }
-        .btn-yanni:hover {
-            background-color: #c9440f;
-            color: white;
-            transform: translateY(-2px);
+        /* 表格內橫向滾動的懸浮箭頭 */
+        .sticky-arrow-wrapper { position: sticky; top: 50vh; z-index: 100; width: 100%; height: 0; pointer-events: none; }
+        .scroll-arrow { 
+            display: none; position: absolute; transform: translateY(-50%); width: 42px; height: 42px; 
+            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); 
+            border: 1px solid rgba(255, 106, 0, 0.2); border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            color: var(--c-orange-glow); font-weight: 900; font-size: 1.3rem; text-align: center; line-height: 38px; 
+            cursor: pointer; transition: opacity 0.3s ease; pointer-events: auto; 
         }
 
-        .btn-quantity {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: 1px solid #ddd;
-            background: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: 0.2s;
-            font-weight: bold;
-        }
-        .btn-quantity:hover {
-            border-color: var(--yanni-orange);
-            color: var(--yanni-orange);
-        }
+        .table-responsive::-webkit-scrollbar { height: 6px; }
+        .table-responsive::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 10px; }
 
-        .price-text {
-            color: var(--yanni-orange);
-            font-weight: 800;
-        }
-
-        .summary-card {
-            background: #ffffff;
-            border: 2px solid var(--yanni-orange);
-        }
-
-        .sticky-arrow-wrapper {
-            position: sticky;
-            top: 50vh; 
-            z-index: 100;
-            width: 100%;
-            height: 0; 
-            pointer-events: none; 
-        }
-
-        .scroll-arrow {
-            display: none; 
-            position: absolute;
-            transform: translateY(-50%);
-            width: 42px;
-            height: 42px;
-            background: rgba(255, 255, 255, 0.85); 
-            backdrop-filter: blur(5px); 
-            -webkit-backdrop-filter: blur(5px); 
-            border: 1px solid rgba(233, 85, 19, 0.2);
-            border-radius: 50%;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            color: var(--theme-orange-deep);
-            font-weight: 900;
-            font-size: 1.3rem;
-            text-align: center;
-            line-height: 38px;
-            cursor: pointer;
-            transition: opacity 0.3s ease;
-            user-select: none;
-            pointer-events: auto; 
-        }
-
-        .table-responsive::-webkit-scrollbar {
-            height: 6px;
-        }
-        .table-responsive::-webkit-scrollbar-thumb {
-            background-color: #e0e0e0;
-            border-radius: 10px;
-        }
-
-        /* 📱 響應式排版 (手機尺寸) */
         @media (max-width: 768px) {
-            .table-card {
-                padding: 1rem !important; 
-                border-radius: 15px !important;
-            }
-            .table thead th, .table tbody td {
-                padding: 0.8rem 0.5rem !important;
-                font-size: 0.95rem;
-            }
-            .scroll-arrow {
-                display: block;
-            }
-            .scroll-arrow-left { left: -5px; }
-            .scroll-arrow-right { right: -5px; }
-            .cart-item-img {
-                width: 45px;
-                height: 45px;
-                margin-right: 10px;
-            }
-            .display-5 {
-                font-size: 2rem; 
-            }
-            .product-name-cell {
-                max-width: 3.5em !important; 
-            }
+            .cart-item-img { width: 50px; height: 50px; margin-right: 10px; }
+            .product-name-cell { max-width: 5em; }
+            .scroll-arrow { display: block; }
+            .scroll-arrow-left { left: -10px; }
+            .scroll-arrow-right { right: -10px; }
         }
     </style>
-<script src="protect.js"></script>
+
+    <script src="jquery-4.0.0.min.js"></script>
+    <script src="protect.js"></script>
 </head>
+
 <body class="frontend">
-    <nav class="top-nav d-flex justify-content-between align-items-center">
-        <a href="../index.html" class="text-decoration-none navbar-brand fs-3">🛍️ 活力購物網</a>
-        <div class="d-flex gap-4 align-items-center">
-            <a href="../index.html" class="text-decoration-none text-dark fw-bold">首頁</a>
-            <span class="fw-bold" style="color: var(--yanni-orange);">🛒 購物車</span>
-            <a href="checkout.html" class="text-decoration-none text-dark fw-bold">結帳中心</a>
+
+    <nav class="top-nav">
+        <a href="../index.html" class="brand-logo">
+            <i class="fa-solid fa-bag-shopping"></i> 活力購物網
+        </a>
+        <div class="nav-links">
+            <a href="../index.html" class="nav-item"><i class="fa-solid fa-house"></i> 首頁</a>
+            <a href="products_all.html" class="nav-item"><i class="fa-solid fa-seedling"></i> 所有商品</a>
+            <a href="cart.html" class="nav-item">
+                <i class="fa-solid fa-cart-shopping"></i> 購物車 
+                <span id="cart-count-badge" class="cart-badge" style="display: none;">0</span>
+            </a>
+            <a href="login.html" class="nav-item" style="font-size: 1rem; color: #94A3B8;">
+                <i class="fa-solid fa-user-shield"></i> 管理入口
+            </a>
         </div>
     </nav>
 
-    <div class="container pb-5">
-        <div class="cart-header d-flex justify-content-between align-items-end flex-wrap gap-3">
+    <div class="container py-5 mt-4">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-5">
             <div>
-                <h1 class="display-5 mb-2">您的購物車</h1>
-                <p class="text-muted mb-0">確認好商品，準備迎接美好生活！</p>
+                <h1 class="display-4 fw-bold" style="color: var(--text-dark); letter-spacing: -1px;">
+                    <i class="fa-solid fa-cart-shopping me-3" style="color: var(--c-orange-glow);"></i>您的購物車
+                </h1>
+                <p class="text-muted fs-4 mt-2 fw-bold">確認好商品，準備迎接美好生活！</p>
             </div>
-            <button onclick="clearCart()" class="btn btn-link text-muted text-decoration-none small p-0">
-                🗑️ 清空購物車
+            <button onclick="clearCart()" class="btn btn-light shadow-sm text-danger fw-bold rounded-pill px-4 py-2" style="border: 1px solid rgba(239, 68, 68, 0.2);">
+                <i class="fa-solid fa-trash-can me-2"></i>清空購物車
             </button>
         </div>
 
-        <div class="row g-4">
+        <div class="row g-5">
             <div class="col-lg-8">
-                <div class="card table-card shadow-sm p-3 position-relative">
+                <div class="card shadow-sm p-4 position-relative">
                     
                     <div class="sticky-arrow-wrapper">
                         <div id="arrow-left" class="scroll-arrow scroll-arrow-left" onclick="scrollTable(-150)" style="opacity: 0; pointer-events: none;">❮</div>
@@ -220,7 +103,7 @@
                         <table class="table align-middle mb-0">
                             <thead>
                                 <tr>
-                                    <th>商品</th>
+                                    <th>商品明細</th>
                                     <th>單價</th>
                                     <th>數量</th>
                                     <th>小計</th>
@@ -236,82 +119,99 @@
             </div>
 
             <div class="col-lg-4">
-                <div class="card summary-card shadow-sm p-4">
-                    <h4 class="fw-bold mb-4">🧾 訂單摘要</h4>
+                <div class="card shadow-sm p-4 border-0" style="background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));">
+                    <h4 class="fw-bold mb-4 text-dark"><i class="fa-solid fa-receipt me-2" style="color: var(--c-ocean-blue);"></i>訂單摘要</h4>
+                    
                     <div class="d-flex justify-content-between mb-3 fs-5">
-                        <span class="text-muted">商品總數</span>
-                        <strong id="total-items">0 件</strong>
+                        <span class="text-muted fw-bold">商品總數</span>
+                        <strong id="total-items" class="text-dark">0 件</strong>
                     </div>
-                    <div class="d-flex justify-content-between mb-4">
-                        <span class="text-muted">運費</span>
-                        <span id="shipping-fee" class="text-success fw-bold">$0</span>
+                    
+                    <div class="d-flex justify-content-between mb-4 fs-5">
+                        <span class="text-muted fw-bold">物流運費</span>
+                        <span id="shipping-fee" class="fw-bold" style="color: var(--c-mint-green);">$0</span>
                     </div>
-                    <hr>
-                    <div class="d-flex justify-content-between mb-4 mt-2">
-                        <span class="fs-5 fw-bold">應付總額</span>
-                        <span id="total-price" class="fs-3 price-text">$0</span>
+                    
+                    <hr style="opacity: 0.15;">
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-5 mt-3">
+                        <span class="fs-5 fw-bold text-dark">應付總額</span>
+                        <span id="total-price" class="fs-2 fw-bold" style="color: var(--c-orange-glow);">$0</span>
                     </div>
-                    <a href="checkout.html" id="checkout-btn" class="btn btn-yanni w-100 py-3 fs-5">
-                        💳 前往結帳
+                    
+                    <a href="checkout.html" id="checkout-btn" class="btn btn-legendary w-100 text-center text-decoration-none">
+                        <i class="fa-regular fa-credit-card me-2"></i> 前往結帳
                     </a>
-                </div>
-                <div class="text-center mt-4">
-                    <a href="../index.html" class="text-muted text-decoration-none">← 繼續購物</a>
+                    
+                    <div class="text-center mt-4">
+                        <a href="products_all.html" class="text-muted text-decoration-none fw-bold" style="transition: 0.3s;" onmouseover="this.style.color='var(--c-ocean-blue)'" onmouseout="this.style.color='var(--text-muted)'">
+                            <i class="fa-solid fa-arrow-left me-1"></i> 繼續購物
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <footer class="py-5 text-center mt-5" style="border-top: 1px solid var(--glass-border); background: rgba(255,255,255,0.4);">
+        <div class="container text-muted">
+            <div class="mb-4">
+				<a href="https://github.com/yihua0988/1150311JSSQL" target="_blank" style="text-decoration: none; color: inherit;">
+				<i class="fa-brands fa-github fs-1 mx-3" style="cursor: pointer; transition: 0.3s;" 
+				onmouseover="this.style.transform='scale(1.2)'; this.style.color='#24292f'" 
+				onmouseout="this.style.transform='scale(1)'; this.style.color='inherit'"></i>
+				</a>
+                <i class="fa-brands fa-facebook fs-1 mx-3" style="cursor: pointer; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'; this.style.color='var(--c-ocean-blue)'" onmouseout="this.style.transform='scale(1)'; this.style.color='inherit'"></i>
+                <i class="fa-brands fa-instagram fs-1 mx-3" style="cursor: pointer; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'; this.style.color='var(--c-pink-neon)'" onmouseout="this.style.transform='scale(1)'; this.style.color='inherit'"></i>
+                <i class="fa-brands fa-line fs-1 mx-3" style="cursor: pointer; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'; this.style.color='var(--c-mint-green)'" onmouseout="this.style.transform='scale(1)'; this.style.color='inherit'"></i>
+            </div>
+            <p class="fs-5 fw-bold mb-2" style="color: var(--c-rose-red);">2026洪益華動態網頁實作測試 - 非正式網站請勿留真實個資</p>
+            <p class="fs-6 fw-bold">© 2026 活力購物網 - 您最信賴的營養夥伴</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="Sk2edwpokS.js"></script>
 
     <script>
         const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-        
-        // 🌟 新增：新台幣格式化器 (去掉小數點)
-        const twdFormatter = new Intl.NumberFormat('zh-TW', { 
-            style: 'currency', 
-            currency: 'TWD',
-            maximumFractionDigits: 0 
-        });
-        
+        const twdFormatter = new Intl.NumberFormat('zh-TW', { style: 'currency', currency: 'TWD', maximumFractionDigits: 0 });
         const shippingFee = 60; 
 
+        // 🌟 jQuery: 導覽列特效與購物車動畫
+        $(function() {
+            $(window).on('scroll', function() {
+                if ($(this).scrollTop() > 50) {
+                    $('.top-nav').css({'padding': '0.8rem 3rem', 'background': 'rgba(255, 255, 255, 0.85)', 'box-shadow': '0 10px 30px rgba(59, 130, 246, 0.15)'});
+                } else {
+                    $('.top-nav').css({'padding': '1.2rem 3rem', 'background': 'rgba(255, 255, 255, 0.6)', 'box-shadow': '0 4px 30px rgba(0, 0, 0, 0.05)'});
+                }
+            });
+        });
+
+        // 懸浮箭頭邏輯
         const tableContainer = document.getElementById('table-container');
         const arrowLeft = document.getElementById('arrow-left');
         const arrowRight = document.getElementById('arrow-right');
 
         function updateArrows() {
             if (tableContainer.scrollWidth <= tableContainer.clientWidth) {
-                arrowLeft.style.opacity = '0';
-                arrowLeft.style.pointerEvents = 'none';
-                arrowRight.style.opacity = '0';
-                arrowRight.style.pointerEvents = 'none';
+                arrowLeft.style.opacity = '0'; arrowLeft.style.pointerEvents = 'none';
+                arrowRight.style.opacity = '0'; arrowRight.style.pointerEvents = 'none';
                 return;
             }
-            if (tableContainer.scrollLeft > 0) {
-                arrowLeft.style.opacity = '1';
-                arrowLeft.style.pointerEvents = 'auto';
-            } else {
-                arrowLeft.style.opacity = '0';
-                arrowLeft.style.pointerEvents = 'none';
-            }
-            if (Math.ceil(tableContainer.scrollLeft + tableContainer.clientWidth) >= tableContainer.scrollWidth) {
-                arrowRight.style.opacity = '0';
-                arrowRight.style.pointerEvents = 'none';
-            } else {
-                arrowRight.style.opacity = '1';
-                arrowRight.style.pointerEvents = 'auto';
-            }
+            arrowLeft.style.opacity = tableContainer.scrollLeft > 0 ? '1' : '0';
+            arrowLeft.style.pointerEvents = tableContainer.scrollLeft > 0 ? 'auto' : 'none';
+            arrowRight.style.opacity = Math.ceil(tableContainer.scrollLeft + tableContainer.clientWidth) >= tableContainer.scrollWidth ? '0' : '1';
+            arrowRight.style.pointerEvents = Math.ceil(tableContainer.scrollLeft + tableContainer.clientWidth) >= tableContainer.scrollWidth ? 'none' : 'auto';
         }
 
-        function scrollTable(amount) {
-            tableContainer.scrollBy({ left: amount, behavior: 'smooth' });
-        }
-
+        function scrollTable(amount) { tableContainer.scrollBy({ left: amount, behavior: 'smooth' }); }
         tableContainer.addEventListener('scroll', updateArrows);
         window.addEventListener('resize', updateArrows);
 
+        // 🌟 載入與更新購物車資料
         async function loadCart() {
             let cart = JSON.parse(localStorage.getItem('northwind_cart')) || [];
             const tbody = document.getElementById('cart-body');
@@ -320,12 +220,24 @@
             const shippingFeeEl = document.getElementById('shipping-fee');
             const checkoutBtn = document.getElementById('checkout-btn');
 
-            tbody.innerHTML = "";
             let totalItems = 0;
             let productTotal = 0;
 
+            // 更新右上角 Badge (結合 jQuery 動畫)
+            let totalQty = cart.reduce((sum, item) => sum + (parseInt(item.quantity) || 0), 0);
+            let $badge = $('#cart-count-badge');
+            if (totalQty > 0) {
+                $badge.text(totalQty).fadeIn(200);
+            } else {
+                $badge.fadeOut(200);
+            }
+
             if (cart.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-5 text-muted border-0">購物車是空的喔！<br><a href="../index.html" class="btn btn-yanni mt-3">去逛逛吧</a></td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-5 text-muted border-0">
+                    <i class="fa-solid fa-cart-arrow-down fs-1 mb-3" style="opacity: 0.2;"></i><br>
+                    購物車空空如也！<br>
+                    <a href="products_all.html" class="btn btn-legendary mt-4 px-4 py-2 fs-5">去逛逛吧</a>
+                </td></tr>`;
                 totalItemsEl.innerText = "0 件";
                 shippingFeeEl.innerText = "$0"; 
                 totalPriceEl.innerText = "$0";
@@ -342,20 +254,13 @@
             const productIds = cart.map(item => item.id);
             
             try {
-                const { data, error } = await client
-                    .from('products')
-                    .select('id, image_url')
-                    .in('id', productIds);
-                    
+                const { data, error } = await client.from('products').select('id, image_url').in('id', productIds);
                 if (!error && data) {
-                    data.forEach(p => {
-                        productImagesMap[p.id] = p.image_url;
-                    });
+                    data.forEach(p => productImagesMap[p.id] = p.image_url);
                 }
-            } catch (err) {
-                console.error('抓取圖片失敗', err);
-            }
+            } catch (err) { console.error('抓取圖片失敗', err); }
 
+            tbody.innerHTML = "";
             cart.forEach((item, index) => {
                 const subtotal = item.price * item.quantity;
                 totalItems += item.quantity;
@@ -364,7 +269,7 @@
                 const imageUrl = productImagesMap[item.id];
                 const imageHtml = imageUrl 
                     ? `<img src="${imageUrl}" class="cart-item-img">` 
-                    : `<div class="cart-item-img d-flex align-items-center justify-content-center text-muted" style="font-size:0.8rem">無圖片</div>`;
+                    : `<div class="cart-item-img d-flex align-items-center justify-content-center text-muted"><i class="fa-solid fa-pills opacity-25 fs-4"></i></div>`;
 
                 tbody.innerHTML += `
                     <tr>
@@ -374,17 +279,19 @@
                                 <div class="fw-bold fs-5 text-dark product-name-cell" title="${item.name}">${item.name}</div>
                             </div>
                         </td>
-                        <td class="text-muted">${twdFormatter.format(item.price)}</td>
+                        <td class="text-muted fw-bold">${twdFormatter.format(item.price)}</td>
                         <td>
-                            <div class="d-flex align-items-center gap-2">
-                                <button onclick="changeQuantity(${index}, -1)" class="btn-quantity shadow-sm">-</button>
-                                <span class="fw-bold fs-5 px-2">${item.quantity}</span>
-                                <button onclick="changeQuantity(${index}, 1)" class="btn-quantity shadow-sm">+</button>
+                            <div class="d-flex align-items-center gap-1">
+                                <button onclick="changeQuantity(${index}, -1)" class="btn-qty"><i class="fa-solid fa-minus"></i></button>
+                                <span class="fw-bold fs-5 px-3">${item.quantity}</span>
+                                <button onclick="changeQuantity(${index}, 1)" class="btn-qty"><i class="fa-solid fa-plus"></i></button>
                             </div>
                         </td>
-                        <td class="price-text fs-5">${twdFormatter.format(subtotal)}</td>
+                        <td class="fs-5 fw-bold" style="color: var(--text-dark);">${twdFormatter.format(subtotal)}</td>
                         <td>
-                            <button onclick="removeItem(${index})" class="btn btn-sm btn-outline-danger fw-bold rounded-pill px-3">移除</button>
+                            <button onclick="removeItem(${index})" class="btn btn-sm btn-outline-danger fw-bold rounded-pill px-3 py-2">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
                         </td>
                     </tr>`;
             });
@@ -419,6 +326,7 @@
             loadCart();
         }
 
+        $(window).on('storage focus', loadCart);
         loadCart();
     </script>
 </body>
